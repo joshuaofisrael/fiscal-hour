@@ -2,8 +2,8 @@
 title: Bitcoin just hit $61,225, its lowest since July, as the biggest bitcoin ETF
   saw a record day of withdrawals
 date: '2026-11-20T13:20:00.000Z'
-updatedAt: '2026-11-20T16:30:00.000Z'
-sitemapLastmod: '2026-11-20T16:30:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Crypto
 summary: Bitcoin fell to a four-and-a-half-month low of $61,225 on Friday, according
   to LSEG data cited by Walter Bloomberg. CoinDesk says BlackRock's IBIT had a record
@@ -72,3 +72,12 @@ Companies that hold bitcoin on their balance sheets feel this directly. Strategy
 Daily ETF flow figures are published after the US close, so Friday's will show whether the record selling continued. Crypto trades all weekend, while stock markets don't. Thin weekend trading can make swings bigger in either direction.
 
 Prices in this article are from Friday morning ET and move constantly.
+## From the earlier level to Friday morning
+
+The LSEG figure in the Walter Bloomberg post is $61,225. CoinDesk's account of the same morning is a touch near $61,200 and a bounce above $61,700. The bounce span in that account is about $61,700 minus $61,200, or $500, which is 500 divided by 61,200, or about 0.82 percent. The $61,225 and the "about $61,200" are two descriptions of the low. The difference between 61,225 and 61,200 is $25, small next to the day's range and not a second market.
+
+The 6 November story linked here described the market at about $76,000. From $76,000 to $61,225 is a drop of $14,775. Divided by 76,000, that is 0.1944, or 19.44 percent. The "about" on the $76,000 means the percent is about 19.4 percent as well. It is a comparison of two morning style descriptions two weeks apart, not a close to close return from a single venue.
+
+CoinDesk's $541.1 million IBIT outflow and $718.6 million of derivatives liquidations are different pipes. The liquidations figure is 718.6 divided by 541.1, or about 1.33 times the one day outflow. The ratio is a size comparison. It does not say the outflow caused the liquidations or the reverse. Adding them to $1,259.7 million would mix an ETF flow with forced closing of derivatives, which the story keeps separate. This note keeps them separate too.
+
+The VIX line in this story is only that the index rose above 30. A later close is a different story's figure. Above 30 is a threshold, not a 30.0 print. No percent change in bitcoin can be computed from the VIX. They are different units, which is the point of the [basis point and percent guide](/guides/percent-change-and-basis-points/) even though a token price is not a yield.

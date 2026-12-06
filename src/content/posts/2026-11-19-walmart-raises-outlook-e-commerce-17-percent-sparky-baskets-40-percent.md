@@ -2,7 +2,8 @@
 title: Walmart just raised its forecast again, and says its AI shopping agent makes
   baskets 40% bigger
 date: '2026-11-19T17:25:00.000Z'
-updatedAt: '2026-11-19T17:25:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Companies
 summary: Walmart narrowly beat third-quarter estimates and raised full-year sales
   and profit guidance as global e-commerce grew 17%. Its CEO told CNBC that diesel
@@ -79,3 +80,12 @@ Chief financial officer John David Rainey said the fourth quarter is "off to a p
 ## What to watch
 
 Whether online growth keeps lifting profits through the holidays, and whether fuel costs start to show up in prices. Other retail results are in our [Companies section](/category/companies/).
+## Beats, declines, and the guidance bands
+
+Adjusted earnings of 65 cents against a 64 cent estimate is a 1 cent beat. One divided by 64 is 0.0156, or 1.6 percent of the estimate. Revenue of $188.84 billion against $187.27 billion is a beat of $1.57 billion, which is 1.57 divided by 187.27, or 0.84 percent of the estimate. The 5.2 percent revenue increase is a different comparison, against a year earlier, not against the estimate. A 0.84 percent beat and a 5.2 percent year over year rise can both be true. They use different bases.
+
+Net income fell from $6.14 billion to $4.95 billion. The drop is $1.19 billion, which is 1.19 divided by 6.14, or 19.4 percent. Per share, 77 cents to 62 cents is a drop of 15 cents, and 15 divided by 77 is 19.5 percent. The two declines match to about a tenth of a point. They are not the adjusted 65 cent figure, which is a third, adjusted, line.
+
+Walmart U.S. net sales of $125 billion, up 3.6 percent, imply a year earlier level of 125 divided by 1.036, or $120.66 billion, an increase of about $4.34 billion. Sam's Club net sales of $25.9 billion, up 10 percent, imply a year earlier $23.55 billion, an increase of about $2.35 billion. Those priors are our divisions. Global e commerce growth of 17 percent, the U.S. 23 percent, and Sam's 30 percent are growth rates without dollar bases in the story, so they are not added. A 40 percent basket increase, the company's figure, means the measured basket is 1.40 times the comparison basket. The story says Walmart did not say how it was measured.
+
+The sales guidance band moved from 4 to 5 percent to 4.9 to 5.2 percent. The floor rose 0.9 point and the ceiling rose 0.2 point. The band narrowed from 1.0 point wide to 0.3 point wide. Adjusted earnings guidance moved from $2.80 to $2.87 to $2.84 to $2.89. The floor rose 4 cents and the ceiling rose 2 cents. The band narrowed from 7 cents to 5 cents. Operating income growth guidance moved from 7 to 8.5 percent to 8 to 8.6 percent. The floor rose 1.0 point and the ceiling rose 0.1 point. A higher floor with a barely higher ceiling is a narrower promise, still the company's, not a result. Shares "up roughly 13 percent" this year means a holder from the start of that comparison is at about 113 percent of the starting price. The starting price is not in the story.

@@ -1,0 +1,51 @@
+---
+layout: layouts/page.njk
+title: How long a fixed debt payment takes
+seoTitle: "How long a fixed debt payment takes | FiscalHour"
+seoDescription: "A $2,000 balance at 18 percent a year, paid at $100 a month, with interest and principal shown until the balance hits zero."
+kicker: Guide
+summary: A worked payoff of a made up balance, including the smaller last payment that cent rounding creates.
+permalink: /guides/debt-payoff-timeline/
+guide: true
+date: 2026-12-06
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
+---
+<p>By <a href="{{ '/about/' | url }}">FiscalHour</a>. Updated 6 December 2026. This page shows arithmetic on a made up debt. It is not advice to borrow, and it is not advice about which debt to pay first. The 18 percent rate and the $100 payment were chosen so the months are easy to follow. They are not a quote from a card issuer.</p>
+
+<h2>Interest first, then principal</h2>
+<p>On a balance that charges interest each month, the interest due is the monthly rate times the current balance. A payment covers that interest first. Only the remainder reduces the balance. If the payment is smaller than the interest, the balance grows. If the payment equals the interest, the balance stands still. If the payment is larger than the interest, the balance falls, and the next month's interest is computed on the smaller balance.</p>
+<p>The monthly rate in this example is an annual rate of 18 percent divided by 12, which is 1.5 percent, or 0.015. That is the simple monthly slice of the annual rate. It is not a separately compounded annual yield. The <a href="{{ '/guides/annualizing-a-monthly-rate/' | url }}">annualizing guide</a> shows how a monthly factor compounds into a higher yearly yield. This page keeps the contract style rate: 1.5 percent of the balance each month.</p>
+
+<h2>The formula for the number of months</h2>
+<p>When the payment Pmt stays constant, the rate r stays constant, and interest is charged monthly on the remaining balance, the number of months n that clears a balance B is the negative of the natural logarithm of (1 minus r times B divided by Pmt), divided by the natural logarithm of (1 plus r). The payment has to be larger than the first month's interest, or the term inside the logarithm is not positive and there is no finite payoff.</p>
+<p>Here B is $2,000 and Pmt is $100. First month interest is 0.015 times $2,000, which is $30. The $100 payment clears that with $70 left over, so a payoff exists. The ratio r times B divided by Pmt is 0.015 times 2,000 divided by 100, which is 0.30. One minus 0.30 is 0.70. The number of months is negative ln(0.70) divided by ln(1.015), which is about 23.956 months. The unrounded formula does not land on a whole month. A schedule that rounds money to the cent will use a whole number of payments, and the last payment will usually be smaller.</p>
+
+<h2>The schedule, rounded to the cent</h2>
+<p>Each month, interest is the balance times 0.015, rounded to the nearest cent. The payment is $100, unless the balance plus that interest is less than $100, in which case the payment is only what is owed. Principal is the payment minus the interest. The new balance is the old balance minus the principal.</p>
+<div class="table-wrap">
+<table class="schedule">
+<caption>$2,000 at 1.5 percent a month, $100 payment, cents rounded each month</caption>
+<thead>
+<tr><th scope="col">Month</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Payment</th><th scope="col">Balance after</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$30.00</td><td>$70.00</td><td>$100.00</td><td>$1,930.00</td></tr>
+<tr><td>2</td><td>$28.95</td><td>$71.05</td><td>$100.00</td><td>$1,858.95</td></tr>
+<tr><td>3</td><td>$27.88</td><td>$72.12</td><td>$100.00</td><td>$1,786.83</td></tr>
+<tr><td>22</td><td>$4.31</td><td>$95.69</td><td>$100.00</td><td>$191.36</td></tr>
+<tr><td>23</td><td>$2.87</td><td>$97.13</td><td>$100.00</td><td>$94.23</td></tr>
+<tr><td>24</td><td>$1.41</td><td>$94.23</td><td>$95.64</td><td>$0.00</td></tr>
+</tbody>
+</table>
+</div>
+<p>Month 2 interest is 0.015 times $1,930, which is $28.95 exactly. Month 3 interest is 0.015 times $1,858.95, which is $27.88425, and that rounds to $27.88. Principal in month 3 is $100 minus $27.88, which is $72.12. The balance falls to $1,858.95 minus $72.12, which is $1,786.83. The same two steps continue. By month 23 the balance is $94.23. Month 24 interest is 0.015 times $94.23, which is $1.41345, rounding to $1.41. The amount needed to finish is $94.23 plus $1.41, which is $95.64, so the last payment is $95.64 rather than $100. The balance is zero. There are 24 payments, one more than the 23.956 from the unrounded formula, because the last payment is partial and the cents were rounded along the way.</p>
+<p>Total interest across the 24 payments is $395.64. Total cash paid is the original $2,000 plus that interest, which is $2,395.64. Twenty three full payments of $100 would be $2,300, plus the final $95.64, which is the same $2,395.64. The interest is not $30 times 24. That product, $720, would be the interest if the balance never fell. It does fall, so later months charge less than $30. Using the opening interest as if it lasted the whole term overstates the cost by $720 minus $395.64, which is $324.36, in this example.</p>
+
+<h2>What changes the timeline</h2>
+<p>A larger payment shortens the term and cuts the interest, because more principal leaves each month and the balance on which interest is charged is smaller sooner. A smaller payment does the reverse, until the payment is no larger than the interest and the balance stops falling. This page does not run a second schedule. The direction follows from the month 1 split: of the $100, only $70 reduced the debt. Raise the payment and that $70 rises by the full extra dollar, because the $30 of interest is set by the balance, not by the payment, as long as the payment covers the interest.</p>
+<p>The rate works the other way. A higher monthly rate raises the $30, shrinks the principal portion, and lengthens the term. The <a href="{{ '/guides/mortgage-payment/' | url }}">mortgage payment guide</a> is the same family of math run in the other direction: there the term is chosen first and the payment is solved for. Here the payment is chosen first and the term is solved for. Both are amortization. Neither includes fees, a penalty, or a rate that changes next month.</p>
+
+<h2>What this is not</h2>
+<p>The example is one balance and one rate. A household with several balances does not get a single timeline by adding the balances and using one of the rates. The interest due is computed balance by balance. Paying the minimum on a high rate balance while sending extra dollars to a low rate balance is a choice this page does not rank. Ranking it would be advice. The arithmetic only says where a dollar of principal reduction saves the most interest this month: on the balance with the highest monthly rate, because that rate times one dollar is the interest avoided next month.</p>
+<p>The check a reader can do without a spreadsheet is the opening month. Eighteen percent a year divided by 12 is 1.5 percent. One and a half percent of $2,000 is $30. A $100 payment leaves $70 of principal. If a statement shows a different interest charge, either the rate, the balance, or the day count method is different from this example. The statement is the source. This page is the method.</p>

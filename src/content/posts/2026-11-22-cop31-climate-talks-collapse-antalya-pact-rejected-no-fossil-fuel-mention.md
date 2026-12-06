@@ -1,7 +1,8 @@
 ---
 title: The UN climate summit just ended without its main deal, after Europe refused a text that never mentions fossil fuels
 date: '2026-11-22T14:15:00.000Z'
-updatedAt: '2026-11-22T14:15:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Economy
 summary: COP31 in Antalya ended without its overarching "Antalya pact" after the EU, the UK and developing-country allies rejected the draft. The EU said it would not endorse a decision that does not mention fossil fuels, while the Turkish presidency defended the text.
 description: COP31 in Antalya ended without its overarching "Antalya pact" after the EU, the UK and developing-country allies rejected the draft. The EU said it would not endorse a decision that does not mention fossil fuels, while the Turkish presidency defended the text.
@@ -63,3 +64,12 @@ The split also matters. Europe drew a line over fossil-fuel language, while prod
 ## What happens next
 
 The Guardian reports that the presidencies avoided a total collapse by passing decisions on related issues, including the "just transition" for workers in high-carbon industries. The bigger fight over fossil fuels moves to national policy and to next year's summit. This is economic news, not investment advice.
+## What "no consensus" changes, and what it does not
+
+The Guardian's account, and the president's words as that account quotes them, say there was no consensus on the main text, and that the decisions in it were therefore not adopted. AP's account, cited here, is that the talks broke down without an overarching agreement. Those are the same outcome stated two ways: the pact the presidencies drafted is not a decision of the meeting.
+
+A count that is in the story should stay attached to the claim it supports. The Guardian says more than 130 countries had pushed for a transition away from fossil fuels, and that the draft did not endorse that phrase and did not mention fossil fuels. "More than 130" is a floor, not a roster. This story does not have the list, so it does not convert 130 into a share of the countries in the room. A share would need a denominator the sources here do not give.
+
+The same Guardian account says the draft did invite faster electrification and finance, did refer to limiting overshoot of the 1.5C goal, and did include carbon capture and storage. Rejection of the pact is not a finding that those topics were absent from the draft. It is a finding that the draft, with that mix and without fossil fuel language, did not get consensus. Ireland's minister, speaking for the EU, is quoted tying the refusal to the missing fossil fuel words. Saudi Arabia's defense of carbon capture is reported as its position, not as a measurement of how much carbon capture does.
+
+The presidencies did adopt other decisions, including one on a just transition for workers, according to the Guardian. A meeting can fail on the central text and still record narrower decisions. Readers who treat "collapse" as "nothing was written down" are adding a claim this story's sources do not make. The fiscal point in the story is also narrow. Summits do not themselves levy a tax or pay a subsidy. They leave governments with, or without, an agreed sentence. The next numbers that would matter for a budget or a fuel rule are not in this piece, and none are supplied here.

@@ -7,6 +7,12 @@ kicker: Archive
 summary: Every published FiscalHour story, newest first.
 permalink: /archive/
 ---
+<div class="prose">
+<p>This is the full list of stories {{ site.name }} has published, newest first. A draft stays off the list. A story held for review stays off the list. What you see here is the same set as the pages, the feeds, and the sitemap.</p>
+<p>Each card is a headline, the section, the date, and the description. The description is the dek from the story, not a second article. Open the story for the sourced sentences, the Last updated line, and the source list. The five sections and the topic hubs are other ways through the same stories. The <a href="{{ '/guides/' | url }}">guides</a> are not news. They are worked arithmetic, with example numbers labeled as examples.</p>
+<p>The order is publication time. When two stories share a timestamp, the order is fixed so the list does not jump around between builds. A correction changes the story and its Last updated date. It does not move the story to the top, because the original publication date stays.</p>
+<p>If a figure in a story looks wrong, the path is the <a href="{{ '/contact/' | url }}">contact form</a>, with the article URL, the passage, and a public source. The rules for that are on <a href="{{ '/corrections/' | url }}">Corrections</a>. Nothing in this list is a recommendation to buy, sell, or hold.</p>
+</div>
 {% set stories = collections.publishedPosts %}
 {% set emptyNote = "No story has been published yet." %}
 {% include "partials/story-list.njk" %}

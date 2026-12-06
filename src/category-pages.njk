@@ -8,6 +8,9 @@ permalink: "/category/{{ desk.slug }}/"
 layout: layouts/section.njk
 kicker: Section
 ---
+{% if sectionEssays.categories[desk.slug] %}
+<div class="prose">{{ sectionEssays.categories[desk.slug] | safe }}</div>
+{% endif %}
 {% set stories = collections.publishedPosts | whereCategory(desk.name) %}
 {% set emptyNote = "No story has been published in " ~ desk.name ~ " yet." %}
 {% include "partials/story-list.njk" %}

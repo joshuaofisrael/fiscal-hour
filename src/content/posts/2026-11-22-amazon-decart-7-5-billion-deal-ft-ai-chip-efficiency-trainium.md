@@ -1,7 +1,8 @@
 ---
 title: Amazon is reportedly days from a $7.5bn AI deal, and the target is a three-year-old start-up that makes chips do more
 date: '2026-11-22T14:00:00.000Z'
-updatedAt: '2026-11-22T14:00:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Companies
 summary: The Financial Times reports Amazon is in advanced talks to buy AI start-up Decart for about $7.5 billion, with a deal possible as soon as early next week. Decart was valued at $4 billion in May, and Anthropic walked away from talks to buy it in September.
 description: The Financial Times reports Amazon is in advanced talks to buy AI start-up Decart for about $7.5 billion, with a deal possible as soon as early next week. Decart was valued at $4 billion in May, and Anthropic walked away from talks to buy it in September.
@@ -69,3 +70,14 @@ The road here was not smooth. Calcalist reports that Anthropic halted talks to b
 Calcalist puts the deal among Amazon's largest in recent years, alongside the MGM studio purchase in 2022 and this year's agreed Globalstar deal. Next to Amazon's market value of about $2.67 trillion, cited by Livemint, the money is small.
 
 The signal is bigger than the size. The bet is on squeezing more work out of chips Amazon already has, not only buying more. It comes as Livemint notes the Nasdaq 100 just had its worst week since the Covid crash, down 10.4%. If a deal is signed early this week, watch how AWS says it will use Decart's software with Trainium.
+## The multiples in the reported prices
+
+Livemint's summary of the FT report, as this story uses it, puts a possible price near $7.5 billion against a May valuation of $4 billion. The difference is 3.5 billion. Divided by 4, that is 0.875, or 87.5 percent above the May figure. A clean double of $4 billion would be $8 billion. The $7.5 billion figure is $0.5 billion short of that double, which is 0.5 divided by 8, or 6.25 percent below a doubling. "Close to double" in the story matches that arithmetic. It is not a statement that a deal has been signed at $7.5 billion. Neither company has announced one, as the story says.
+
+Calcalist's "more than $7 billion" and the "nearly $7.5 billion" description are a range of reported descriptions, not two wire prices. The gap from 7 to 7.5 is $0.5 billion, which is 0.5 divided by 7.5, or about 6.7 percent of the higher figure. Part of the consideration is described as tied to targets and deferred. A headline price that includes a deferred piece is not cash due at closing. The story does not split the $7.5 billion into cash now and cash later, so this note does not invent the split.
+
+The $300 million raised, against the $4 billion May valuation, is 0.3 divided by 4, or 7.5 percent. That is the stake of the reported round in the reported valuation, not a new valuation.
+
+Livemint's market value for Amazon, about $2.67 trillion, is the denominator for the deal's size. $7.5 billion divided by $2.67 trillion is 0.00281, or about 0.28 percent. Small next to the equity value is a ratio. It is not a statement that the purchase is unimportant to Amazon Web Services, which is a different question the sources answer with the chip efficiency claim, not with this division.
+
+The Nasdaq 100's worst week, down 10.4 percent in Livemint's note, is a separate series. A 10.4 percent decline leaves that index at 89.6 percent of its starting level for the week. The rise that would retrace it is 10.4 divided by 89.6, or 11.6 percent. Same method as any other percent decline, and not a link, by itself, to whether a Decart deal is signed.

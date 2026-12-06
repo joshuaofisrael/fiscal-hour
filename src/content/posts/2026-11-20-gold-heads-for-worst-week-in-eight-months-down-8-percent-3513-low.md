@@ -2,8 +2,8 @@
 title: Gold is down about 8% in a week and just touched its lowest price in more than
   a year
 date: '2026-11-20T13:35:00.000Z'
-updatedAt: '2026-11-20T16:30:00.000Z'
-sitemapLastmod: '2026-11-20T16:30:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Markets
 summary: Spot gold fell for a fifth session on Friday and touched $3,513.54, its lowest
   since September 2025, putting it on track for its worst week in eight months, according
@@ -73,3 +73,12 @@ She is not alone. On Thursday Fed Vice Chair Philip Jefferson said in a [speech 
 The Board’s December calendar lists the next FOMC meeting for 8-9 December. That date, and the CPI and PCE releases that fall before it, are copied onto the [economic calendar](/calendar/) from the agency pages, not from market odds. The last CPI print is the [October report](/articles/2026-11-11-october-cpi-0-4-percent-core-holds-0-3/). Friday's close will settle how bad this week in gold was. The morning prices above are not a forecast of that close.
 
 Prices in this article are from Friday morning ET and change constantly.
+## Two morning quotes, two day changes
+
+The Walter Bloomberg post, as cited, has spot gold at $3,585.92, down 1 percent, with a session low of $3,513.54. A 1 percent decline means the quoted spot is 99 percent of the comparison level. That comparison level is 3,585.92 divided by 0.99, or $3,622.14. The dollar decline implied by the 1 percent is 3,622.14 minus 3,585.92, or $36.22. From that same spot quote down to the session low is 3,585.92 minus 3,513.54, or $72.38, which is 72.38 divided by 3,585.92, or 2.02 percent under the quoted spot. The low is the post's figure. The $3,622.14 is our division, not a second spot print.
+
+Kitco's quote in the story is a different tape: bid $3,568.40, down $55.80, low $3,513.70, high $3,652.20. The comparison level for the $55.80 is 3,568.40 plus 55.80, or $3,624.20. The percent is 55.80 divided by 3,624.20, or 1.54 percent, not the 1 percent on the other quote. The day's range on Kitco's figures is 3,652.20 minus 3,513.70, or $138.50, which is 3.79 percent of the high. The two lows, $3,513.54 and $3,513.70, differ by $0.16. They are consistent about a low near $3,514 and not identical.
+
+Platinum at $1,309.36, down 2.6 percent, implies a comparison level of 1,309.36 divided by 0.974, or $1,344.31, a dollar drop of about $34.95. Silver is given at $42.58 without a percent in this story, so no prior silver price is implied.
+
+An approximate 8 percent weekly loss means the later price is 92 percent of the earlier one. The story does not pin that 8 percent to the same timestamp as the morning spot, and it says the weekly percent is the poster's. Applying 8 percent to $3,585.92 would invent a precision the sources did not join. The weekly fact stays "approximately 8 percent." The morning facts stay the quotes above. Friday's close was still ahead when the story said so.

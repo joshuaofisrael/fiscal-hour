@@ -1,0 +1,52 @@
+---
+layout: layouts/page.njk
+title: How a fixed mortgage payment is calculated
+seoTitle: "How a fixed mortgage payment is calculated | FiscalHour"
+seoDescription: "The standard fixed rate mortgage formula, worked for a $240,000 loan at 6 percent over 30 years, with the first three months and the rounding."
+kicker: Guide
+summary: A fixed rate loan example with the payment formula, the first three months, and the cent the rounding leaves over.
+permalink: /guides/mortgage-payment/
+guide: true
+date: 2026-12-06
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
+---
+<p>By <a href="{{ '/about/' | url }}">FiscalHour</a>. Updated 6 December 2026. This page shows arithmetic on a made up loan. It is not a mortgage offer, not a quote, and not advice to borrow. Fees, insurance, and taxes are left out on purpose so the interest math is visible.</p>
+
+<h2>The rate is not the whole cost</h2>
+<p>A mortgage interest rate is the price of borrowing the principal, as a yearly percent. It is not, by itself, every dollar the loan will cost. The Consumer Financial Protection Bureau describes the interest rate as the cost paid each year to borrow the money, expressed as a percentage, and says it does not reflect fees or other charges. The same <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/">CFPB explanation</a> says an annual percentage rate reflects the interest rate plus other charges, such as points and broker fees, and is usually higher than the interest rate for that reason.</p>
+<p>This page uses only the interest rate. It does not compute an APR, because an APR needs the fees, and this example has none. When a news story quotes a mortgage rate, read whether the source means the note rate or the APR. They are different numbers. Mixing them makes the payment wrong.</p>
+
+<h2>The fixed payment formula</h2>
+<p>For a fixed rate loan with a level monthly payment, the payment is chosen so that the balance is scheduled to reach zero after a set number of months, before rounding. The monthly rate r is the annual rate divided by 12. The number of months n is the years times 12. If P is the amount borrowed, the payment M is P times r times (1 + r) to the n, divided by ((1 + r) to the n, minus 1).</p>
+<p>That formula is ordinary amortization. It is not a lender's advertised special. Each month, interest is the monthly rate times the remaining balance. The rest of the payment reduces principal. Because the balance falls, the interest portion falls, and the principal portion rises, even though the payment stays the same.</p>
+
+<h2>A $240,000 example</h2>
+<p>Borrow $240,000. The annual rate is 6 percent, so the monthly rate is 0.06 divided by 12, which is 0.005. The term is 30 years, so n is 360 months. Put those into the formula.</p>
+<p>(1.005) raised to the 360th power is the growth factor. Multiply the principal by 0.005 times that factor, and divide by the factor minus 1. The unrounded payment is $1,438.92126..., which rounds to $1,438.92 to the nearest cent.</p>
+<p>The first month's interest is exact. The balance is still $240,000, and 0.005 times $240,000 is $1,200.00. Principal in that payment is $1,438.92 minus $1,200.00, which is $238.92. The balance becomes $240,000 minus $238.92, which is $239,761.08.</p>
+<p>Month 2 interest is 0.005 times $239,761.08, which is $1,198.8054, and that rounds to $1,198.81. Principal is $1,438.92 minus $1,198.81, which is $240.11. The balance becomes $239,761.08 minus $240.11, which is $239,520.97.</p>
+<p>Month 3 interest is 0.005 times $239,520.97, which is $1,197.60485, and that rounds to $1,197.60. Principal is $1,438.92 minus $1,197.60, which is $241.32. The balance becomes $239,520.97 minus $241.32, which is $239,279.65.</p>
+<div class="table-wrap">
+<table class="schedule">
+<caption>First three months, payment rounded to $1,438.92, interest rounded to the cent</caption>
+<thead>
+<tr><th scope="col">Month</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Balance after</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$1,200.00</td><td>$238.92</td><td>$239,761.08</td></tr>
+<tr><td>2</td><td>$1,198.81</td><td>$240.11</td><td>$239,520.97</td></tr>
+<tr><td>3</td><td>$1,197.60</td><td>$241.32</td><td>$239,279.65</td></tr>
+</tbody>
+</table>
+</div>
+<p>The principal portion rose by $1.19, then by $1.21. That is the pattern. It is slow at the start of a 30 year loan because almost all of the early payment is interest. A reader who expected the loan to fall by about half of the payment in month 1 will not see that here. $238.92 of principal against a $1,438.92 payment is about 16.6 percent of the payment. The rest is the interest on a large balance.</p>
+
+<h2>What rounding does to the last payment</h2>
+<p>Three hundred and sixty payments of $1,438.92 would sum to $518,011.20. Subtract the $240,000 borrowed and the interest implied by those full payments is $278,011.20. That sum pretends every payment is the full $1,438.92 and that the balance lands on zero at month 360. Rounding the payment to the cent, and rounding each month's interest to the cent, does not land exactly there.</p>
+<p>Carried through with those rounding rules, this example still has a small balance after 360 payments. Month 361 charges $0.01 of interest on the leftover and takes a final payment of $1.39, of which $1.38 is principal. The balance is then zero. Total cash paid is $518,012.59. Total interest is $278,012.59. The extra $1.39 against the neat 360 payment sum is the rounding, not a new fee. A lender's own schedule can use a different rounding convention and can fold the leftover into the last full payment. The formula and the cent schedule are both legitimate. They should not be mixed without saying which one is in use.</p>
+
+<h2>What a one point rate change is not</h2>
+<p>This page does not reprice the example at a second rate, because a second full schedule is a different loan, and the point of the page is to show one schedule clearly. The direction is enough to state. A higher rate raises the payment, because r is larger in the formula. A shorter term raises the payment too, because n is smaller, even though total interest usually falls. Those are properties of the formula. They are not a prediction of where mortgage rates will be.</p>
+<p>A news story that says a typical rate moved does not, by itself, say what a particular household will pay. The payment depends on the principal, the rate, the term, and the fees this example left out. Insurance and property taxes are often collected with the payment and are not interest. Adding them without saying so inflates the interest figure.</p>
+<p>The check on this page is local. Recompute 0.005 times $240,000 and get $1,200. Subtract that from $1,438.92 and get $238.92. The later months follow the same two steps on the new balance. The <a href="{{ '/guides/percent-change-and-basis-points/' | url }}">basis point guide</a> is the companion for reading a rate that moved by a fraction of a percent, which is the usual way mortgage rates are compared in a news story.</p>

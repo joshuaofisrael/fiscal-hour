@@ -1,0 +1,49 @@
+---
+layout: layouts/page.njk
+title: Nominal return and real return
+seoTitle: "Nominal return and real return | FiscalHour"
+seoDescription: "The Fisher relation worked for a 6 percent nominal return and 3 percent inflation, next to the rough subtraction."
+kicker: Guide
+summary: Why subtracting inflation from a nominal rate is close, and how the exact real return differs, on labeled example rates.
+permalink: /guides/nominal-and-real-return/
+guide: true
+date: 2026-12-06
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
+---
+<p>By <a href="{{ '/about/' | url }}">FiscalHour</a>. Updated 6 December 2026. This page shows arithmetic. The 6 percent and 3 percent figures are examples, not a forecast of investment returns or of inflation. Nothing here is a suggestion to buy or sell.</p>
+
+<h2>Nominal is the dollar change. Real is the basket.</h2>
+<p>A nominal return is the change in dollars, or in the unit of account, before asking what those dollars buy. A real return asks the second question. It strips out a measure of inflation so the result is closer to a change in purchasing power. The inflation measure has to be named. A consumer price index, a personal consumption index, and a wage index will not produce the same real return from the same nominal return. This page uses a single example inflation rate and does not attach it to an agency's latest print.</p>
+<p>The rough classroom step is subtraction. Nominal percent minus inflation percent is an approximate real percent. It is common because it is fast, and because for small rates the error is a fraction of a percentage point. It is not the definition that keeps the purchasing power factor exact. The exact step divides the nominal growth factor by the price growth factor, then subtracts 1. That relation is often called the Fisher equation in textbook finance. This page shows both steps on the same inputs so the size of the shortcut is visible.</p>
+
+<h2>Six percent nominal, three percent inflation</h2>
+<p>Suppose a balance grows by 6 percent in dollars over a period, and a price index rises by 3 percent over the same period. The nominal factor is 1.06. The price factor is 1.03. The real factor is 1.06 divided by 1.03, which is 1.02912621.... Subtract 1 and the real return is 0.02912621, or 2.9126 percent when rounded to four decimals.</p>
+<p>The subtraction shortcut says 6 minus 3, which is 3 percent. The exact result is 2.9126 percent. The shortcut is higher by 3 minus 2.9126, which is 0.0874 percentage point, or 8.74 basis points. For a glance, 3 percent is a fair summary of 2.9126 percent. For a comparison that is already being argued in tenths of a percent, the 8.74 basis points are the whole argument, and the shortcut should not be used without saying so.</p>
+<div class="table-wrap">
+<table class="schedule">
+<caption>Example only: 6 percent nominal, 3 percent inflation</caption>
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Steps</th><th scope="col">Real return</th></tr>
+</thead>
+<tbody>
+<tr><td>Subtraction</td><td>6 minus 3</td><td>3 percent</td></tr>
+<tr><td>Factor division</td><td>(1.06 / 1.03) minus 1</td><td>2.9126 percent</td></tr>
+<tr><td>Gap</td><td>3 minus 2.9126</td><td>0.0874 percentage point</td></tr>
+</tbody>
+</table>
+</div>
+<p>Why the division is the one that matches purchasing power: $100 that grows by 6 percent becomes $106. A basket that cost $100 now costs $103 if prices rose 3 percent. The number of baskets the $106 can buy, relative to the one basket the original $100 bought, is 106 divided by 103, which is the same 1.029126. The extra baskets are 2.9126 percent, not a flat 3 percent. Subtraction skips the fact that the price rise also applies to the nominal gain, not only to the original principal. That skipped piece is 6 percent times 3 percent, or 0.18 percent, and a bit of rearrangement of the algebra turns it into the 0.0874 point gap above. The page does not need the algebra if the division is shown.</p>
+
+<h2>When the shortcut gets worse</h2>
+<p>The gap is about half of the product of the two rates, for modest rates. Six percent times 3 percent is 0.18 percentage point, and half of that is 0.09, close to the 0.0874 point gap. Raise the inputs and the shortcut drifts further. A 20 percent nominal return and 10 percent inflation subtract to 10 percent. The factor method is 1.20 divided by 1.10, minus 1, which is 0.090909..., or 9.0909 percent. The gap is 0.9091 percentage point, about 91 basis points. Ten percent was a rough label. It was not the purchasing power change. High inflation stories are exactly where the subtraction is most tempting and least accurate.</p>
+<p>A negative real return is ordinary arithmetic, not a crisis by itself. If the nominal return is 2 percent and inflation is 3 percent, subtraction says negative 1 percent. The factor method says 1.02 divided by 1.03, minus 1, which is negative 0.0097087, or about negative 0.97 percent. Dollars grew. The basket grew faster. The real result is a small decline in purchasing power. A news story can report both the dollar gain and the real decline without contradicting itself, if it names both.</p>
+
+<h2>What has to match before the division</h2>
+<p>The nominal return and the inflation rate have to cover the same period. A one month price change and a one year share price change do not belong in the same division. Annualize first, with the method stated, if the periods differ. The <a href="{{ '/guides/annualizing-a-monthly-rate/' | url }}">annualizing guide</a> is that step. A 12 month percent change in an index, computed from two index levels as on the <a href="{{ '/guides/inflation-purchasing-power/' | url }}">purchasing power guide</a>, is already matched to a one year nominal return. A one month annualized inflation rate is a hypothetical pace, and dividing a realized yearly return by that pace mixes a measurement with a projection.</p>
+<p>Taxes are not removed here. A nominal return after tax is a smaller numerator, and the real return falls. Fees work the same way. This example is before tax and before fees. Quoting it next to an after tax market return would make the real figure look better than the definition allows.</p>
+<p>The inflation rate is also not a personal cost of living. It is the example's 3 percent, full stop. A household whose costs rose 6 percent does not get a 2.91 percent real return on a 6 percent nominal gain. Their price factor is 1.06, and 1.06 divided by 1.06 minus 1 is zero. The official index and the household basket are different denominators. The <a href="https://www.bls.gov/cpi/">Consumer Price Index</a> is one official basket. It is not this 3 percent, unless a sourced story says the index rose by that amount over the period in question.</p>
+
+<h2>How to say the result</h2>
+<p>A careful sentence from this example is: a 6 percent nominal gain and 3 percent inflation imply a real change of about 2.91 percent, or exactly (1.06 divided by 1.03) minus 1. The sentence "the real return is 3 percent" is the shortcut, and it should be labeled as a subtraction. FiscalHour news stories that compare yields with inflation should keep the source's own real figure when the source publishes one, and should show the arithmetic when the story computes a gap itself. The computation is not a new official statistic.</p>
+<p>The check is the division. 1.06 divided by 1.03 equals about 1.02913. Subtract 1. The leftover is the real return in this example, and it is slightly under the 3 percent that subtraction suggests. That is the entire content of the page.</p>

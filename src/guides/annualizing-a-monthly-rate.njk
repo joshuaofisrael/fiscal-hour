@@ -1,0 +1,49 @@
+---
+layout: layouts/page.njk
+title: How to annualize a monthly rate
+seoTitle: "How to annualize a monthly rate | FiscalHour"
+seoDescription: "A 0.4 percent monthly change, annualized two ways: times 12, and compounded. The gap is shown to the basis point."
+kicker: Guide
+summary: The difference between multiplying a monthly percent by 12 and compounding it, worked on a 0.4 percent example.
+permalink: /guides/annualizing-a-monthly-rate/
+guide: true
+date: 2026-12-06
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
+---
+<p>By <a href="{{ '/about/' | url }}">FiscalHour</a>. Updated 6 December 2026. This page shows arithmetic. The 0.4 percent monthly figure is an example, not a CPI print and not a return anyone earned. It is not a forecast that the next eleven months will match the first.</p>
+
+<h2>Why a monthly figure gets annualized at all</h2>
+<p>Statistical agencies and markets often publish a one month change and a 12 month change side by side. Readers still ask what the month "means" as a yearly pace. Annualizing is that translation. It is a statement about units, not a claim that the pace will continue. Two translations are common, and they do not match. One multiplies the monthly percent by 12. The other compounds it, which is what happens if the same monthly factor actually repeats for a year.</p>
+<p>Mixing them is a quiet source of error in headlines. A story can say "4.8 percent annualized" and mean the simple product, while a second story compounds and prints a number near 4.9 percent, both from the same month. Neither reporter has to be wrong. They have to say which method they used. This page uses both, on one example, and labels them.</p>
+
+<h2>Multiply by 12</h2>
+<p>A monthly change of 0.4 percent is 0.004 in decimal form. Times 12 is 0.048, or 4.8 percent. The appeal of this method is speed, and the fact that twelve equal months add to the simple total. It treats each month's 0.4 percent as 0.4 percent of the original level, not of the level after earlier months. For a small monthly move the missing cross terms are small. They are not zero.</p>
+<p>This is also the method behind a rough reading of a monthly rate quote. A lender that charges 1 percent of the balance each month is sometimes described as a 12 percent annual rate, because 1 times 12 is 12. That description is the simple product. It is not the amount owed if unpaid interest itself draws interest. The compounded version of a 1 percent monthly factor is on this page further down, because it is the same formula with a larger input.</p>
+
+<h2>Compound the monthly factor</h2>
+<p>If a level rises by 0.4 percent every month, the factor each month is 1.004. After 12 months the factor is (1.004) raised to the 12th power. That power equals 1.04907021... Subtract 1 and the change over the year is 0.04907021, or 4.9070 percent when rounded to four decimals. Call it 4.91 percent if the story only keeps two decimals. Do not call it 4.8 percent if the method was compounding.</p>
+<div class="table-wrap">
+<table class="schedule">
+<caption>One monthly change of 0.4 percent, two annual figures</caption>
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Steps</th><th scope="col">Annual figure</th></tr>
+</thead>
+<tbody>
+<tr><td>Simple</td><td>0.4 times 12</td><td>4.8 percent</td></tr>
+<tr><td>Compounded</td><td>(1.004) to the 12th, minus 1</td><td>4.9070 percent</td></tr>
+<tr><td>Gap</td><td>4.9070 minus 4.8</td><td>0.1070 percentage point</td></tr>
+</tbody>
+</table>
+</div>
+<p>The gap is 0.1070 percentage point, which is 10.70 basis points. On a price index, that is the difference between saying the month annualizes to 4.8 percent and saying a year of identical months would raise the index by 4.907 percent. For a single quiet month the gap is easy to ignore. It grows when the monthly move is larger, because compounding's cross terms grow with the square of the monthly change, roughly speaking. The exact figure is the power, not the rough speech.</p>
+
+<h2>A larger monthly factor, so the gap is obvious</h2>
+<p>Take a monthly rate of 1 percent, so the factor is 1.01. The simple annual figure is 1 times 12, or 12 percent. The compounded figure is (1.01) to the 12th power, minus 1. That power minus 1 equals 0.12682503, or 12.6825 percent when rounded to four decimals. The gap is 0.6825 percentage point, about 68 basis points, not the 11 basis points of the 0.4 percent example. Same method, larger input, larger disagreement.</p>
+<p>This 12.6825 percent is the shape of an annual percentage yield when a 1 percent monthly rate compounds for a year. <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/annual-percentage-yield-apy">Investor.gov has a glossary entry for annual percentage yield</a>. A stated rate that does not compound, multiplied by the number of periods, is the simple product, sometimes called a nominal annual rate in this narrow arithmetic sense. The yield that compounds is higher. The <a href="{{ '/guides/compound-interest/' | url }}">compound interest guide</a> works the yearly version of the same idea. This page is the monthly version.</p>
+<p>A bank quote can use either convention, and a regulator may require a specific one for a deposit account. This page does not restate a regulation. It shows why 12 percent and 12.6825 percent can both be "the" annual number attached to 1 percent a month. A story that prints one of them should say whether it multiplied or compounded.</p>
+
+<h2>Annualizing is not a prediction</h2>
+<p>Both methods assume something the next months may violate. The simple method assumes twelve copies of the monthly percent, added. The compound method assumes twelve copies of the monthly factor, multiplied. A real index can rise 0.4 percent in January and fall in February. The annualized January figure does not become false as arithmetic when February arrives. It becomes a bad forecast, which it never was. The 12 month percent change, once twelve months exist, is a measured change. It uses the actual index levels, as on the <a href="{{ '/guides/inflation-purchasing-power/' | url }}">purchasing power guide</a>, and it does not need an annualizing assumption.</p>
+<p>Seasonal adjustment is a further label, and it is not done on this page. A seasonally adjusted monthly change and an unadjusted one are different inputs. Annualizing the wrong one produces a tidy number about the wrong series. The source note in a news story is the place to see which series was used. The arithmetic starts after that choice.</p>
+<p>The check is two lines. 0.4 times 12 is 4.8. (1.004) to the 12th, minus 1, is about 4.907 percent. The second is larger by about 11 basis points in this example. Quote the method with the number.</p>

@@ -45,20 +45,20 @@ test("tag, category, and topic hubs with fewer than two posts are thin", () => {
   assert.equal(isThinListing(0), true);
   assert.equal(isThinListing(1), true);
   assert.equal(isThinListing(2), false);
-  assert.equal(listingRobots(1), THIN_LISTING_ROBOTS);
-  assert.equal(THIN_LISTING_ROBOTS, "noindex,follow");
+  assert.equal(listingRobots(1), undefined);
   assert.equal(listingRobots(2), undefined);
-  assert.equal(listingSitemapIgnore(1), true);
+  assert.equal(listingSitemapIgnore(1), undefined);
   assert.equal(listingSitemapIgnore(2), undefined);
+  assert.equal(THIN_LISTING_ROBOTS, "noindex,follow");
 });
 
-test("thin tag, category, and hub pages stay out of the sitemap", () => {
+test("listing pages stay in the sitemap, including a one story tag page if one is built", () => {
   const counts = listingCounts(posts.filter((post) => post.data.draft !== true), topics);
-  assert.equal(isSitemapEntry({ url: "/tags/rare/", data: { tag: "rare" } }, counts), false);
+  assert.equal(isSitemapEntry({ url: "/tags/rare/", data: { tag: "rare" } }, counts), true);
   assert.equal(isSitemapEntry({ url: "/tags/stocks/", data: { tag: "stocks" } }, counts), true);
   assert.equal(
     isSitemapEntry({ url: "/category/crypto/", data: { desk: { name: "Crypto", slug: "crypto" } } }, counts),
-    false,
+    true,
   );
   assert.equal(
     isSitemapEntry({ url: "/category/markets/", data: { desk: { name: "Markets", slug: "markets" } } }, counts),
@@ -66,7 +66,7 @@ test("thin tag, category, and hub pages stay out of the sitemap", () => {
   );
   assert.equal(
     isSitemapEntry({ url: "/topics/crypto/", data: { topic: { slug: "crypto", name: "Crypto" } } }, counts),
-    false,
+    true,
   );
   assert.equal(
     isSitemapEntry({ url: "/topics/markets/", data: { topic: { slug: "markets", name: "Markets" } } }, counts),

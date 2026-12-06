@@ -6,8 +6,8 @@ description: "On 19 November 2026 the New York Fed’s ACM model put the 10-year
 summary: "On 19 November 2026 the New York Fed’s ACM model put the 10-year term premium at 0.6957 percent, the smaller piece of a fitted yield near 5.02 percent."
 date: "2026-11-21T16:00:00.000Z"
 publishAt: "2026-11-21T16:00:00.000Z"
-updatedAt: 2026-11-21
-sitemapLastmod: 2026-11-21
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Economy
 tags:
   - treasuries
@@ -117,3 +117,12 @@ Nothing here is a forecast of the next yield, and nothing here is a case for own
     <li><a href="/calendar/">The release calendar</a> for the next CPI, jobs, PCE, GDP and FOMC dates.</li>
   </ul>
 </aside>
+## The basis point form of the same rows
+
+The day change in ACMTP10, from 0.6919 percent to 0.6957 percent, is 0.0038 percentage point. Multiply by 100 and the change is 0.38 basis point. "About four tenths of a basis point" in the story is that 0.38 rounded to one decimal, 0.4. The unrounded figure is a little under four tenths. The [basis point guide](/guides/percent-change-and-basis-points/) is the unit. The New York Fed did not print the move in basis points. The multiplication is ours.
+
+The Treasury par yield of 5.04 percent on 19 November and the ACM fitted yield of 5.0162 percent differ by 5.04 minus 5.0162, which is 0.0238 percentage point, or 2.38 basis points. "About two hundredths of a point" is that gap rounded to the hundredth. They remain different objects, as the story says.
+
+The par curve's drop from 5.04 percent on 19 November to 4.92 percent on 20 November is 0.12 percentage point, which is 12 basis points. That 12 is the Treasury prints only. It is not an ACM premium change, because the workbook row for the 20th is not in the file this story checked.
+
+Kim Wright at 0.9864 percent and ACM at 0.6957 percent differ by 0.2907 percentage point, or 29.07 basis points, and the rows are different days. The subtraction shows the size of the model gap. It is not a two day market move. The ratio already in the story, 0.6957 divided by 5.0162, is 0.1387. In percent, 13.87 percent of the fitted yield, which is the "just under 14 percent" already stated. None of these conversions is a forecast.

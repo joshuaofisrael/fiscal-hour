@@ -11,7 +11,7 @@ import { enforceLegalGate, hasImageRecord, isHeldPost, keepImage, keepImages } f
 import { coveragePlan, relatedPosts, relatedStories } from "./lib/related.js";
 import { asReads, insertReadNext, renderNextReads } from "./lib/next-reads.js";
 import { adsenseEnabled, adsensePublisherId } from "./lib/ads.js";
-import { isSitemapEntry } from "./lib/listing-index.js";
+import { isSitemapEntry, MIN_INDEXABLE_LISTING_POSTS } from "./lib/listing-index.js";
 
 const pathPrefix = pathPrefixFromSiteUrl(site.url);
 const includeDrafts = process.env.ELEVENTY_ENV === "development";
@@ -147,15 +147,20 @@ export default function (eleventyConfig) {
       .sort(byNewestPublish),
   );
   eleventyConfig.addCollection("publicTagList", (api) => {
-    const tags = new Set();
+    const tags = new Map();
     for (const post of api.getFilteredByGlob("src/content/posts/**/*.md")) {
       if (post.data.draft === true || post.data.sample === true || isHeldPost(post.inputPath)) continue;
       if (isUnreleased(post)) continue;
       for (const tag of post.data.tags || []) {
-        if (typeof tag === "string" && tag.trim() && tag !== "post") tags.add(tag.trim());
+        if (typeof tag !== "string" || !tag.trim() || tag === "post") continue;
+        const key = tag.trim();
+        tags.set(key, (tags.get(key) || 0) + 1);
       }
     }
-    return [...tags].sort((a, b) => a.localeCompare(b, "en"));
+    return [...tags.entries()]
+      .filter(([, count]) => count >= MIN_INDEXABLE_LISTING_POSTS)
+      .map(([tag]) => tag)
+      .sort((a, b) => a.localeCompare(b, "en"));
   });
 
   eleventyConfig.addTransform("prefix-root-urls", (content, outputPath) => {
