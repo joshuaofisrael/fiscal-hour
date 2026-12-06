@@ -1,8 +1,8 @@
 ---
 title: 'Anthropic opens at $111.50: a 34% jump on the biggest IPO on record'
 date: '2026-11-19T17:00:00.000Z'
-updatedAt: '2026-11-21'
-sitemapLastmod: 2026-11-21
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Markets
 summary: Anthropic opened at $111.50 on Nasdaq on Thursday, against an $83 IPO price.
   CNBC says the IPO raised $81.3 billion; Bloomberg's $107 billion figure includes
@@ -82,3 +82,12 @@ The opening indication rose through the morning. The [BBC](https://www.bbc.com/n
 An opening trade is one print. The next morning, before a full session had traded, the shares were lower. That move, including The Kobeissi Letter’s premarket figures, is in [the day-two story](/articles/2026-11-20-anthropic-stock-falls-10-percent-premarket-day-two-near-83-ipo-price/). This page does not restate those later prices as if they were Thursday’s open.
 
 CNBC also reports that retail demand for ANT was the largest in history. The underwriters’ option to buy more shares was still open when the debut story was filed. Earlier stages of the deal are on the [Anthropic tag](/tags/anthropic/).
+## Offer, open, and the two money totals
+
+The story already divides $28.50 by $83 and gets 0.343, or 34.3 percent, against the outlets' 34 percent. The same offer price times the 980 million shares is 83 times 980 million, which is $81.34 billion. Rounded to the tenth of a billion, that is $81.3 billion, the amount CNBC's live coverage puts on the IPO raise. The opening trade times the same 980 million shares is 111.50 times 980 million, or $109.27 billion. The difference between those two products is $27.93 billion, which is the 34.3 percent gap applied to the $81.34 billion, because 0.343 times 81.34 is about 27.9. That product values the 980 million shares at the opening trade. It is not a company valuation, and the story says the $2 trillion figures depend on the share count used.
+
+A $2 trillion value at $111.50 a share would require 2 trillion divided by 111.50, or about 17.94 billion shares. The story does not report that share count. The division only shows how large a count the headline valuation implies. It is not a share count to put in a model.
+
+The range was $70 to $78. The $83 offer is $5 above $78, and 5 divided by 78 is 6.4 percent above the top of the range. It is $13 above $70, and 13 divided by 70 is 18.6 percent above the bottom. The opening trade is $33.50 above $78, and 33.50 divided by 78 is 42.9 percent above the top of the range. Those are distances from the range, not a second description of the 34.3 percent premium to the offer.
+
+CNBC's $81.3 billion and Bloomberg's $107 billion differ by about $25.7 billion. The separate $26 billion private placement in the Cointelegraph account, added to $81.3 billion, is $107.3 billion, which is the combined figure that account gives. The $0.3 billion between $107 billion and $107.3 billion is the rounding of the sum. 81.3 plus 26 is 107.3, not 107. The outlets' two headlines meet once the placement is added and the tenth is kept. The underwriters' option was still open, so none of these products is a final share count.

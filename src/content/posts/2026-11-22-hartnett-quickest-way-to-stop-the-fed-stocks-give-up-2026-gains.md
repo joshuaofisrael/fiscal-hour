@@ -1,7 +1,8 @@
 ---
 title: BofA’s Hartnett says the “quickest way to stop the Fed” is for stocks to give back all of 2026, and the S&P 500 is getting close
 date: '2026-11-22T14:05:00.000Z'
-updatedAt: '2026-11-22T14:05:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Markets
 summary: Bank of America strategist Michael Hartnett argues lower stocks and wider credit spreads are the fastest cure for an inflationary, K-shaped AI boom. A zerohedge headline says the S&P 500 is about 80 points from erasing its 2026 gain, with a Fed hike expected in December.
 description: Bank of America strategist Michael Hartnett argues lower stocks and wider credit spreads are the fastest cure for an inflationary, K-shaped AI boom. A zerohedge headline says the S&P 500 is about 80 points from erasing its 2026 gain, with a Fed hike expected in December.
@@ -61,3 +62,12 @@ Reuters reports that markets expect the Fed to raise rates by a quarter point at
 ## What to watch
 
 The coming week is shortened by Thanksgiving, so moves on thin volume can be exaggerated. If the S&P 500 does give up its full-year gain, Hartnett's framework says the pressure shifts to the Fed. If stocks steady, December's hike stays on the table. This is one strategist's view, not a forecast of what the Fed will do, and nothing here is investment advice.
+## The distances that are in the note
+
+ZeroHedge's write up, as this story reports it, puts the S&P 500 at 7,562 when Hartnett stayed risk off a week earlier, and it says his bear case began with the index below 7,000. The difference is 7,562 minus 7,000, which is 562 points. Divided by 7,562, that is 0.0743, or 7.43 percent. That is the gap between those two index levels in the write up. It is not a claim that the index fell 562 points in the week, and it is not FiscalHour's forecast.
+
+The "80 points" line is ZeroHedge's reading of the distance to a flat year. This story already says FiscalHour has not independently checked that gap, so the 80 is not used here as an input. An unchecked gap cannot be turned into a fair value or a close.
+
+The figures this story does take from the Reuters account are the 11.6 percent decline from the 6 October high and the VIX close of 35.89. A 11.6 percent decline leaves the index at 88.4 percent of that high. The rise that would retrace it is 11.6 divided by 88.4, or 13.12 percent. Again, that is a property of the percent, not a path.
+
+A quarter point hike, the move Reuters says markets expect in December, is 25 basis points. Hartnett's framework, as ZeroHedge describes it, treats a deeper slide as something that could do the tightening instead. The story does not contain a credit spread in basis points, so none is computed. Wider spreads are his condition, stated qualitatively. The [basis point guide](/guides/percent-change-and-basis-points/) is the unit, not a view on whether his condition is met.

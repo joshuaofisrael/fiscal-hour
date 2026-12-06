@@ -8,6 +8,9 @@ permalink: "/tags/{{ tag | slugify }}/"
 layout: layouts/section.njk
 kicker: Tag
 ---
+{% if tag and tagEssays[tag] %}
+<div class="prose">{{ tagEssays[tag] | safe }}</div>
+{% endif %}
 {% if tag %}
 {% set stories = collections.publishedPosts | whereTag(tag) %}
 {% set emptyNote = "No published story uses this tag." %}

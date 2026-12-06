@@ -1,7 +1,8 @@
 ---
 title: Copper that piled up in America on tariff fears is now sailing to China, and traders are paying a record premium to get it
 date: '2026-11-21T14:05:00.000Z'
-updatedAt: '2026-11-21T14:05:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Markets
 summary: Traders have booked an estimated 30,000 to 100,000 tonnes of US refined copper for China as fears of a US refined-copper tariff fade and China's Yangshan import premium hit a record $500 a tonne, according to BMO and the Financial Times.
 description: Traders have booked an estimated 30,000 to 100,000 tonnes of US refined copper for China as fears of a US refined-copper tariff fade and China's Yangshan import premium hit a record $500 a tonne, according to BMO and the Financial Times.
@@ -67,3 +68,10 @@ The tariff threat has also faded in traders' minds. A July 2025 White House proc
 None of this has helped the futures price. MINING.COM says copper slid into a bear market on Friday, ten weeks after a record high, as investors pulled back from AI-linked trades and the dollar strengthened. Three-month copper on the London Metal Exchange traded at $12,310.50 a tonne early Friday, about 8.2% lower on the week, The Northern Miner reports, citing Reuters.
 
 BMO says copper could fall towards $10,000 to $11,000 a tonne without a signal from Washington, though its medium-term view stays bullish. The next thing to watch is a decision on the refined-copper tariff.
+## The tonne figures and the premium
+
+BMO's booked range, as The Northern Miner reports it, is 30,000 to 100,000 tonnes. The top is 70,000 tonnes above the bottom. Divided by the bottom, 100,000 over 30,000 is 3.33, so the high end of the estimate is three and a third times the low end. A midpoint of the two ends would be 65,000 tonnes, and it is only the average of the two bounds. It is not a BMO point estimate. The story does not contain one.
+
+The Yangshan premium is cited at a record $500 a tonne on Thursday and $495 on Friday, after $360 on Wednesday and less than $100 in September. From $500 to $495 is a $5 change, which is 5 divided by 500, or 1 percent of the Thursday print. From $360 to $495 is a $135 change, which is 135 divided by 360, or 37.5 percent. September is "less than $100", so $495 is more than 4.95 times $100, and the exact multiple of the September premium is not available. Shanghai stocks of 30,846 tonnes are described as less than a day of Chinese consumption. That sentence implies daily consumption above 30,846 tonnes. It does not give the consumption number, and this note does not fill one in.
+
+Three month copper at $12,310.50 a tonne, about 8.2 percent lower on the week, implies a week earlier level of 12,310.50 divided by 0.918, or $13,410.13, if the 8.2 percent is measured from that level to this price. The implied level is our division. The reported fact is the 8.2 percent and the $12,310.50. BMO's "$10,000 to $11,000" without a Washington signal can be set against that Friday price as a distance, not as a prediction this page adopts. From $12,310.50 down to $11,000 is $1,310.50, or 10.6 percent. Down to $10,000 is $2,310.50, or 18.8 percent. Those are the gaps to the cited range. The story already says BMO's medium term view stays bullish, which is a different horizon from that near term range.

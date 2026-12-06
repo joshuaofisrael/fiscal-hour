@@ -1,7 +1,8 @@
 ---
 title: The S&P 500 is in its first correction since 2025, and Wall Street is now hunting for the signal that the selling is done
 date: '2026-11-22T14:25:00.000Z'
-updatedAt: '2026-11-22T14:25:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Markets
 summary: The S&P 500 is down 11.6% from its 6 October high after seven straight losses, and the VIX closed at 35.89. Investors are watching market internals, the Fed's 8-9 December meeting and Micron's 17 December results for signs of a bottom.
 description: The S&P 500 is down 11.6% from its 6 October high after seven straight losses, and the VIX closed at 35.89. Investors are watching market internals, the Fed's 8-9 December meeting and Micron's 17 December results for signs of a bottom.
@@ -71,3 +72,12 @@ Others are less sure. "This seems like a real correction which has further to go
 ## What it means for you
 
 Corrections are common, but they are uncomfortable, and no one knows in advance which ones become bear markets. For long-term investors, the key dates are the Fed meeting and Micron's results. This is market news, not investment advice.
+## Reading the 11.6 percent
+
+The 11.6 percent drop is Reuters's figure for the move from the 6 October high, carried by Livemint. A decline of 11.6 percent means the later level is 100 minus 11.6, or 88.4 percent of that high. The percent that would be required to get back to the same high is 11.6 divided by 88.4, which is 0.1312, or 13.12 percent. That is arithmetic on the reported decline. It is not a forecast that the index will rise 13.12 percent, and it is not a level, because this story does not print the October high or the later index point.
+
+The Nasdaq figure in the same account is a different comparison. Down 2.7 percent for 2026 means the index is at 97.3 percent of its starting level for the year. That is not 88.4 percent of an October high. One series can be in a correction from a peak and only slightly down for the calendar year. Adding 11.6 and 2.7 does not describe either move.
+
+The VIX close of 35.89 and the 40 level mentioned by Glenmede's Michael Reynolds are both in the Reuters account. The gap is 40 minus 35.89, which is 4.11 points. As a share of 35.89, that gap is 4.11 divided by 35.89, or about 11.5 percent. "Nearing 40" in the story is the strategist's description. The 4.11 point gap is our subtraction.
+
+A quarter point rate rise, the move Reuters says markets expect at the December meeting, is 0.25 percentage point, which is 25 basis points. The [basis point guide](/guides/percent-change-and-basis-points/) shows why that is not a 0.25 percent change in the rate. None of these steps is a case for buying the dip the headline asks about.

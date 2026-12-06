@@ -2,7 +2,8 @@
 title: SpaceX’s lenders reportedly want a promise that the Nvidia chips backing their
   loans won’t be sent into space
 date: '2026-11-20T14:10:00.000Z'
-updatedAt: '2026-11-20T14:10:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Companies
 summary: Lenders behind SpaceX's roughly $43 billion Project Saturn financing sought
   safeguards to stop the Nvidia chips that secure the debt from going into orbit,
@@ -69,3 +70,10 @@ The X post adds that the deal closed in October with leases starting in the firs
 ## Why it matters
 
 Chip-backed lending has become a major way to pay for AI data centres. Regulators are already watching it, as covered in our [story on Fed Governor Barr's warning about data-centre debt](/articles/2026-11-17-fed-barr-ai-financial-stability-data-centre-debt/). A lender asking where its collateral will physically sit is a reminder that GPUs lose value quickly and are only worth something if someone can get them back.
+## Three dollar figures that are not the same stack
+
+The X post, citing the FT, says lenders want to stop the launch of $40 billion worth of AI chips. Investing.com's write up of the FT report puts the debt package at $43 billion and a bond piece at $25 billion. The $3 billion gap between 43 and 40 is 3 divided by 43, or about 7.0 percent of the package figure. Forty divided by 43 is about 93 percent. Those ratios only show that the chip figure and the package figure are close and not identical. They may be different cuts of the same talks. The story does not say they are the same total, so they are not forced into one number here.
+
+The $25 billion bond is 25 divided by 43, or about 58 percent of the $43 billion package, if both belong to Project Saturn as the write up describes it. The rest of the package, 43 minus 25, is $18 billion, which this story does not itemize. "Priced at about 8.3 percent" is a rate on that bond, with ratings attached. If 8.3 percent were simple interest for one year on the full $25 billion, the interest would be 0.083 times 25, or $2.075 billion. A price or a yield is not always the coupon on the full principal, and a five year lease that repays principal would charge later interest on a smaller balance. Five times $2.075 billion would overstate the interest in that case. The one year product is a scale check only. The [debt payoff guide](/guides/debt-payoff-timeline/) shows, on a made up balance, why interest falls when principal is repaid. It is not this bond's schedule.
+
+The story's open point is narrower than the dollars. It is unclear, on the FT account via Investing.com, whether a ground only restriction is in the final documents, and SpaceX has said the chips will be used on Earth. Collateral that cannot be repossessed is a legal term in the lenders' worry, not a valuation model. No recovery rate is in the piece, so none is assumed.

@@ -1,0 +1,46 @@
+---
+layout: layouts/page.njk
+title: How a bond price and its yield move
+seoTitle: "How a bond price and its yield move | FiscalHour"
+seoDescription: "Current yield worked two ways on a $1,000 bond with a $40 coupon, at prices of $950 and $1,050."
+kicker: Guide
+summary: Why a fixed coupon is a higher yield when the price falls, shown with current yield, not yield to maturity.
+permalink: /guides/bond-price-and-yield/
+guide: true
+date: 2026-12-06
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
+---
+<p>By <a href="{{ '/about/' | url }}">FiscalHour</a>. Updated 6 December 2026. This page shows arithmetic on a made up bond. It is not a bond recommendation, and it is not a Treasury market print. The yield here is current yield, which is the annual coupon divided by the price. It is not yield to maturity.</p>
+
+<h2>The coupon is fixed. The price is not.</h2>
+<p>A plain fixed coupon bond pays a stated amount each year until it matures, and then it pays the face value. The coupon is set when the bond is issued. After that, buyers and sellers trade the bond at a price that can be above or below face value. The cash coupon does not change just because the price changed. What changes is the yield a buyer gets from that coupon relative to the price they paid.</p>
+<p><a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/yield">Investor.gov has a glossary entry for yield</a>. This page uses one narrow version, current yield, because it can be computed with a division and nothing else. Yield to maturity also depends on the remaining time, the face value paid at the end, and the schedule of coupons. It is the right tool for many news stories about Treasury yields, and it is a different number. A story that says "yield" should be read for which yield the source means. This guide will not relabel current yield as a Treasury yield.</p>
+
+<h2>Current yield at two prices</h2>
+<p>Face value is $1,000. The coupon rate is 4 percent of face value, so the annual coupon is 0.04 times $1,000, which is $40. That $40 is paid whether the bond trades at $950 or at $1,050. The example ignores how the $40 is split across payment dates. It treats the coupon as one annual amount.</p>
+<p>At a price of $950, current yield is 40 divided by 950. The quotient is 0.04210526..., or 4.2105 percent when rounded to four decimals. At a price of $1,050, current yield is 40 divided by 1,050. The quotient is 0.03809523..., or 3.8095 percent when rounded to four decimals.</p>
+<div class="table-wrap">
+<table class="schedule">
+<caption>Same $40 coupon, two prices, current yield only</caption>
+<thead>
+<tr><th scope="col">Price</th><th scope="col">Coupon</th><th scope="col">Division</th><th scope="col">Current yield</th></tr>
+</thead>
+<tbody>
+<tr><td>$950</td><td>$40</td><td>40 / 950</td><td>4.2105 percent</td></tr>
+<tr><td>$1,000</td><td>$40</td><td>40 / 1,000</td><td>4.0000 percent</td></tr>
+<tr><td>$1,050</td><td>$40</td><td>40 / 1,050</td><td>3.8095 percent</td></tr>
+</tbody>
+</table>
+</div>
+<p>At face value the current yield equals the coupon rate, because 40 divided by 1,000 is 0.04. Below face value, the same $40 is a larger share of a smaller price, so the yield is higher than 4 percent. Above face value, the $40 is a smaller share of a larger price, so the yield is lower than 4 percent. Price up, current yield down. Price down, current yield up. That is the inverse relationship, for this definition, with the coupon held fixed.</p>
+
+<h2>How far the yield moved</h2>
+<p>From the $950 price to the $1,050 price, current yield goes from 4.2105 percent to 3.8095 percent. The gap is 0.4010 percentage point. In basis points, 0.4010 times 100 is 40.10 basis points. The <a href="{{ '/guides/percent-change-and-basis-points/' | url }}">basis point guide</a> separates that subtraction from a percent change. The percent change in the yield would be a different question, and it is not the usual way to say a yield moved.</p>
+<p>The price itself rose by $100, from $950 to $1,050. As a percent, 100 divided by 950 is 0.105263, or 10.53 percent when rounded to two decimals. A 10.53 percent price rise lined up with a 40 basis point drop in current yield, in this example, because the coupon stayed at $40. Those two figures describe one shift from two sides. They are not two unrelated facts, and they are not a rule that every 10 percent price move equals 40 basis points. Change the coupon or the starting price and the basis point gap changes.</p>
+<p>A quick check of the other direction: from $1,050 back to $950, the price falls by $100, which is 100 divided by 1,050, or 9.52 percent. The percent is not 10.53, because the base is the higher price. The yield rises by the same 40.10 basis points, because the two yields are the same pair. The price percent depends on direction. The yield gap, stated as a difference, does not.</p>
+
+<h2>What current yield leaves out</h2>
+<p>A buyer who pays $950 and holds to maturity also receives the $1,000 face value at the end, which is $50 more than the price. That $50 is part of the return and is not inside current yield. A buyer who pays $1,050 and holds to maturity receives $50 less than the price at redemption. Current yield ignores both. Yield to maturity includes them, and it depends on how many years are left. Two bonds with the same current yield can have different yields to maturity if their prices, coupons, or calendars differ. This page does not compute a yield to maturity, because that would require a remaining maturity and a present value equation this example is not claiming to solve.</p>
+<p>The $40 coupon is also not a market interest rate. If new bonds pay a higher coupon, an old 4 percent bond has to cheapen, in price, to offer a competitive yield. That is the economic story behind the inverse move. The arithmetic above does not prove why the price changed. It only shows what the current yield is once the price is known. A news story about a selloff in bonds is often a story about yields rising and prices falling together. The division is how to see that those two headlines can be one event.</p>
+<p>Accrued interest, call dates, and credit risk are not in the example. A bond priced at $950 might be cheap because rates rose, or because buyers doubt they will be paid. Current yield treats the $40 as if it will be paid. It does not measure that doubt. Nothing on this page says a bond at $950 is a better purchase than a bond at $1,050. The only result is the division: $40 over $950 is about 4.21 percent, and $40 over $1,050 is about 3.81 percent.</p>

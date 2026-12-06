@@ -2,7 +2,8 @@
 title: Two Fed officials in one day said AI is making inflation worse, and one called
   it “borderline disturbingly high”
 date: '2026-11-20T13:50:00.000Z'
-updatedAt: '2026-11-20T13:50:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Economy
 summary: Fed Vice Chair Philip Jefferson said on Thursday that the AI buildout is
   pushing up demand and inflation. Chicago Fed President Austan Goolsbee said inflation
@@ -78,3 +79,10 @@ For two years the AI spending wave has been treated mostly as a boost to growth.
 ## What to watch
 
 The Fed meets in December. Any further comments from officials on AI spending, together with the next inflation data, will show whether a hike is getting closer.
+## The 2 percent line, without a new inflation print
+
+This story's speeches name the 2 percent goal as the path Goolsbee says he does not see, and they do not print a new index level of their own. The linked [minutes story](/articles/2026-11-19-fomc-minutes-october-2026-rate-hike-ai-debt-financial-stability/) is where the staff estimates sit: PCE inflation at 3.6 percent in September and core PCE at 3.1 percent. Using those figures, the gap from 3.6 to 2 is 1.6 percentage points, or 160 basis points. The gap from 3.1 to 2 is 1.1 percentage points, or 110 basis points. The gaps are subtraction. They are not a schedule for how fast either gap closes, and Jefferson's text, as quoted here, gives no signal on the next decision.
+
+Jefferson's own split is temporal, not a pair of index numbers. He says the buildout is adding to demand and inflation now, and that productivity could push inflation down later while still supporting growth. There is no percent in that sentence to annualize. Treating "up now, down later" as a forecast of the sign of the next CPI print adds a timing the speech, as quoted, does not give.
+
+A quarter point, the size of move discussed in the minutes this story points to, is 25 basis points. "More than 25 basis points," the phrase in those minutes for what a couple of participants said could deserve consideration, is any move larger than 0.25 percentage point. It is not a named half point unless the minutes say half a point. They say "more than." The December meeting date is on the [calendar](/calendar/). Distance from a Thursday speech to an 8 December start is a calendar count, not a probability. This note does not convert the speeches into odds.

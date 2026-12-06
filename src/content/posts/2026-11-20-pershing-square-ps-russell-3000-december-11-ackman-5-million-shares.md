@@ -2,8 +2,8 @@
 title: Bill Ackman says index funds will soon have to buy about 5 million Pershing
   Square shares, and he named the date
 date: '2026-11-20T14:00:00.000Z'
-updatedAt: '2026-11-21'
-sitemapLastmod: 2026-11-21
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Markets
 summary: Pershing Square Inc. (PS) is on FTSE Russell's list of additions to the Russell
   3000, effective after the close on 11 December. Bill Ackman estimates passive funds
@@ -71,3 +71,10 @@ An index change can mean sales as well as purchases. When MSCI removed Strategy 
 ## What is still open
 
 The 13 November list is preliminary, and FTSE Russell’s own notice says the provider can update it before the effective date. The schedule points at the close on 11 December. It does not say what the share price will be that day.
+## What can be counted, and what cannot
+
+The 5 million share figure is Ackman's estimate, posted by him. FTSE Russell's preliminary list and its schedule, the documents this story cites, do not include a share count for passive funds. A check of the form "assets tracking the index, times the new weight, divided by the price" needs the assets, the weight, and the price. None of the three is in those documents as cited here. The 5 million therefore cannot be recomputed from the sources the story uses. Reporting it as his estimate, which the story already does, is the whole of what the documents support.
+
+The dates can be counted. The preliminary list is dated 13 November. The changes take effect after the close on 11 December. From 13 November through 30 November is 17 days, and 1 December through 11 December is 11 days, so the span from the list date to the effective date is 28 days, counting the effective date and not counting 13 November as a full extra day beyond the interval. The provider's notice, as the story says, allows an update before the effective date. A preliminary list is not a final share demand.
+
+The MSCI removal of Strategy, linked in the story, is the opposite mechanical trade: funds that track an index sell what the index drops. An addition is the buy side of that same mechanic. The Strategy episode does not supply a ratio that can be applied to PS. Different indexes, different weights, different days. Ackman's contrast is the direction of the trade, not a formula that turns one deletion into this addition. The schedule fixes a close, 11 December. It does not fix a price. No upside or downside percent is available from the documents in this story, and none is added.

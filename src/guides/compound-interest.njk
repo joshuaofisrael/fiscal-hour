@@ -1,0 +1,57 @@
+---
+layout: layouts/page.njk
+title: How compound interest is calculated
+seoTitle: "How compound interest is calculated | FiscalHour"
+seoDescription: "A worked compound interest example: $10,000 at 5 percent a year for 10 years, with each balance shown and the rounding explained."
+kicker: Guide
+summary: A fixed example of compound interest, with every balance shown, plus the rule of 72 as a rough check.
+permalink: /guides/compound-interest/
+guide: true
+date: 2026-12-06
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
+---
+<p>By <a href="{{ '/about/' | url }}">FiscalHour</a>. Updated 6 December 2026. This page shows arithmetic. It is not a news report, not tax advice, and not a recommendation to save or invest. The figures below are an example constructed so the steps can be checked. They are not a report about a real account.</p>
+
+<h2>What compounding means</h2>
+<p>Interest is a fee for the use of money, or a payment for lending it, stated as a rate. Simple interest applies that rate only to the original amount. Compound interest applies the rate to the original amount and also to interest that has already been added. The second year earns interest on a larger balance than the first year, even when the rate does not change.</p>
+<p>That difference is why a news story about a savings rate, a bond coupon, or a loan rate is incomplete if it quotes the rate and stops. The rate is an input. The balance after several periods depends on how often the rate is applied, and on whether earlier interest stays in the balance. <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest">Investor.gov maintains a glossary entry for compound interest</a>. This page does not quote that entry. It shows the ordinary formula and a full example.</p>
+<p>The formula for a balance that compounds once per year is straightforward. Start with principal P. Each year, multiply by one plus the annual rate r, written as a decimal. After n years the balance is P times (1 + r) raised to the power n. Nothing in that formula is a forecast of what a bank will pay. It is the definition of this example.</p>
+
+<h2>The example, year by year</h2>
+<p>Let P be $10,000. Let r be 5 percent, which is 0.05. Let n be 10 years. Compounding is once per year. No money is added, and none is taken out. The balance after 10 years is 10,000 times (1.05) to the 10th power.</p>
+<p>One way to see it is to multiply, year by year, and keep the exact value rather than rounding in the middle.</p>
+<div class="table-wrap">
+<table class="schedule">
+<caption>Exact balance of $10,000 at 5 percent, compounded once a year</caption>
+<thead>
+<tr><th scope="col">Year</th><th scope="col">Exact balance</th><th scope="col">Rounded to the cent</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$10,500.00</td><td>$10,500.00</td></tr>
+<tr><td>2</td><td>$11,025.00</td><td>$11,025.00</td></tr>
+<tr><td>3</td><td>$11,576.25</td><td>$11,576.25</td></tr>
+<tr><td>4</td><td>$12,155.0625</td><td>$12,155.06</td></tr>
+<tr><td>5</td><td>$12,762.815625</td><td>$12,762.82</td></tr>
+<tr><td>6</td><td>$13,400.95640625</td><td>$13,400.96</td></tr>
+<tr><td>7</td><td>$14,071.0042265625</td><td>$14,071.00</td></tr>
+<tr><td>8</td><td>$14,774.554437890625</td><td>$14,774.55</td></tr>
+<tr><td>9</td><td>$15,513.282159785156</td><td>$15,513.28</td></tr>
+<tr><td>10</td><td>$16,288.946267774414</td><td>$16,288.95</td></tr>
+</tbody>
+</table>
+</div>
+<p>Year 1 is the easy check. Five percent of $10,000 is $500. The balance is $10,500. Year 2 takes 5 percent of $10,500, which is $525, and the balance is $11,025. Year 3 takes 5 percent of $11,025, which is $551.25, and the balance is $11,576.25. From year 4 on, the exact product has fractions of a cent. The right hand column rounds each exact balance to the nearest cent. The next exact balance is computed from the unrounded number, not from the rounded cent. That is why year 7 rounds to $14,071.00 even though the exact value is a fraction of a cent above $14,071.</p>
+<p>The 10 year balance, rounded to the cent from the exact power, is $16,288.95. Interest over the decade is that balance minus the original $10,000, which is $6,288.95. Simple interest at the same rate would have been $500 a year for 10 years, or $5,000, for a balance of $15,000. The extra $1,288.95 in this example is the effect of earning interest on earlier interest. It is not a bonus a bank has promised. It is the arithmetic of leaving the interest in the balance.</p>
+
+<h2>Rounding each year to the cent</h2>
+<p>A statement that rounds to the cent at the end of every year, and then pays the next year's interest on that rounded balance, can differ by a cent from the table above. Starting at $10,000 and rounding the interest to the cent each year, the path is $10,500.00, $11,025.00, $11,576.25, $12,155.06, $12,762.81, $13,400.95, $14,071.00, $14,774.55, $15,513.28, and $16,288.94. The last figure is one cent below $16,288.95. Both paths use the same rate. They disagree only about when a fraction of a cent is rounded. When a story or a statement quotes a compounded balance to the cent, the rounding rule is part of the number.</p>
+
+<h2>A rough check, the rule of 72</h2>
+<p>A common shortcut says that a balance doubles in about 72 divided by the annual percent rate, when the rate is written as a whole number. At 5 percent, 72 divided by 5 is 14.4 years. This example used 10 years, not the doubling time, so the balance should be well short of $20,000. It is. $16,288.95 is 1.6289 times the start, not 2 times.</p>
+<p>The shortcut is not the formula. The exact number of years to double at 5 percent is the logarithm of 2 divided by the logarithm of 1.05, which is about 14.21 years. At 6 percent, 72 divided by 6 is 12 years. The exact doubling time at 6 percent is the logarithm of 2 divided by the logarithm of 1.06, about 11.90 years. A $1,000 balance at 6 percent, compounded once a year for 12 years, is $1,000 times (1.06) to the 12th power, which is $2,012.20. That is a bit more than double, which matches a shortcut that is a little slow at this rate. Use the power when the cent matters. Use 72 only as a glance.</p>
+
+<h2>What this example leaves out</h2>
+<p>The example has one rate, one compounding date a year, and no additions. A savings account that compounds monthly uses a monthly rate and 12 steps a year. The page on <a href="{{ '/guides/annualizing-a-monthly-rate/' | url }}">annualizing a monthly rate</a> shows that difference, including the gap between a stated annual rate and a yield that compounds. Taxes, fees, and a rate that the bank can change are not in the formula. A rate in a news story is the rate the source published for that product or that day. It is not this 5 percent, unless the story says so.</p>
+<p>Compounding also runs in the other direction on a debt. Unpaid interest can join the balance, and the next period's interest is computed on that larger balance. The <a href="{{ '/guides/debt-payoff-timeline/' | url }}">debt payoff guide</a> works an example where the payment is larger than the interest, so the balance falls. The arithmetic is the same family. The sign of the cash flow is what changes.</p>
+<p>Nothing here says a person will earn 5 percent, or should move money to earn it. The only claim is the multiplication. A reader can recompute (1.05) to the 10th power and match $16,288.95 when the exact result is rounded to the cent.</p>

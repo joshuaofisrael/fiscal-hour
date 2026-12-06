@@ -2,7 +2,8 @@
 title: 'Anthropic’s stock just gave back most of its debut pop: down 10% before day
   two even opened'
 date: '2026-11-20T13:05:00.000Z'
-updatedAt: '2026-11-20T13:05:00.000Z'
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
 category: Companies
 summary: Anthropic shares fell about 10% in premarket trading on Friday, a day after
   a 17% debut gain, leaving the stock roughly 25% below its post-IPO high and about
@@ -72,3 +73,10 @@ Day-two drops are common for hot listings, as early buyers take quick profits. W
 Premarket prices are thin and can swing sharply once the regular session opens at 9:30 a.m. ET. The level to watch is $83. A close below it would leave every IPO buyer underwater after only two days of trading.
 
 This article was published before the opening bell, and the premarket figures above may have changed since.
+## The percents around $83 and $97.17
+
+Thursday's open of $111.50 and the $83 offer are already divided in the debut story: 28.50 divided by 83 is 34.3 percent. Thursday's close of $97.17, from CNBC as cited here, is 97.17 minus 83, or $14.17, above the offer. Divided by 83, that is 0.1707, or 17.1 percent, matching the "up 17 percent" in the story once it is rounded to the nearest percent.
+
+A 10 percent drop from that $97.17 close is 97.17 times 0.90, or $87.45, which is the "near $87.50" in the story. The distance from $87.50 to the $83 offer is $4.50. Divided by 83, that is 0.0542, or 5.42 percent. Kobeissi's "5 percent away" is that gap rounded down. It is 5.4 percent if $87.50 is the price used, and it moves if the premarket print moves. StockAnalysis's $90.97, down 6.4 percent, sits 97.17 minus 90.97, or $6.20, under the close. Divided by 97.17, $6.20 is 6.38 percent, which rounds to the 6.4 percent logged. CNBC's "as much as 13 percent" before the bell, applied to the same $97.17 close, would be 97.17 times 0.87, or $84.54. The story does not say the shares printed $84.54. The multiplication only shows what a 13 percent drop from the close equals.
+
+From the $111.50 open to the $97.17 close is a drop of $14.33, which is 14.33 divided by 111.50, or 12.9 percent, if the open is the base. The story says the close was well off the intraday high and does not state that the open was the high, so 12.9 percent is the open to close gap only. Premarket quotes are not the official close. The level the story says matters for the offer is $83. A price of $83 is a zero percent change from the offer, by definition. Whether the regular session traded there is a later fact than this story's morning tape.

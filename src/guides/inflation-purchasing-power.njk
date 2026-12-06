@@ -1,0 +1,50 @@
+---
+layout: layouts/page.njk
+title: How inflation changes purchasing power
+seoTitle: "How inflation changes purchasing power | FiscalHour"
+seoDescription: "A worked price index example: an index move from 100 to 118, the percent change, and what $100 buys afterward."
+kicker: Guide
+summary: How a price index percent change is computed, and how that differs from a change in purchasing power, using a made up index.
+permalink: /guides/inflation-purchasing-power/
+guide: true
+date: 2026-12-06
+updatedAt: 2026-12-06
+sitemapLastmod: 2026-12-06
+---
+<p>By <a href="{{ '/about/' | url }}">FiscalHour</a>. Updated 6 December 2026. This page shows arithmetic. It is not a report of the current Consumer Price Index, and it is not advice about wages or prices. The index numbers below were chosen so the steps divide cleanly. They are not a Bureau of Labor Statistics print.</p>
+
+<h2>An index is a basket, not a single price</h2>
+<p>A price index tracks the cost of a defined basket of goods and services over time. The <a href="https://www.bls.gov/cpi/">Bureau of Labor Statistics publishes the Consumer Price Index</a> for that purpose in the United States. A news story that quotes the CPI is quoting that agency's basket, or a variant of it such as the index that excludes food and energy, not the grocery receipt of one household. This page does not replace the release. It shows how to turn two index levels into a percent change, and how to turn that into a statement about purchasing power.</p>
+<p>Two index levels are needed. Call the earlier level I0 and the later level I1. The change in the index is I1 minus I0. The percent change is that difference divided by I0. Multiply by 100 if the result should be stated in percent rather than as a decimal. The order matters. Dividing by the later level instead of the earlier one answers a different question.</p>
+
+<h2>An index move from 100 to 118</h2>
+<p>Suppose an index stands at 100 in the first period and at 118 in the second. The difference is 18 index points. The percent change is 18 divided by 100, which is 0.18, or 18 percent. The basket that cost $100 at the first reading costs $118 at the second, if the index is scaled so that 100 means $100 of that basket. The extra $18 is the change in the basket's price, not a change in the quality of the goods, unless the agency that built the index says it adjusted for quality. This example does not include a quality adjustment.</p>
+<p>Purchasing power runs the other way. A fixed amount of money buys less of the basket when the index rises. Take $100 of money. At the first reading it buys the whole basket, because the basket costs $100. At the second reading the basket costs $118, so $100 buys 100 divided by 118 of the basket. That quotient is 0.8474576..., or 84.75 percent when rounded to the nearest basis point of a percent (two decimal places of a percent). In money terms, $100 at the later date buys what $84.75 bought at the earlier date, using this index. The loss of purchasing power is $100 minus $84.75, which is $15.25, or 15.25 percent of the original $100.</p>
+<div class="table-wrap">
+<table class="schedule">
+<caption>Made up index, from 100 to 118</caption>
+<thead>
+<tr><th scope="col">Question</th><th scope="col">Calculation</th><th scope="col">Result</th></tr>
+</thead>
+<tbody>
+<tr><td>Index change</td><td>118 minus 100</td><td>18 index points</td></tr>
+<tr><td>Percent change in the basket's price</td><td>18 divided by 100</td><td>18 percent</td></tr>
+<tr><td>Share of the new basket that $100 buys</td><td>100 divided by 118</td><td>0.8475, or 84.75 percent</td></tr>
+<tr><td>Purchasing power lost on $100</td><td>100 minus 84.75</td><td>$15.25</td></tr>
+</tbody>
+</table>
+</div>
+<p>Eighteen percent and 15.25 percent are both honest and they are not the same fact. The 18 percent says how much the basket's price rose. The 15.25 percent says how much less basket a fixed $100 buys. People mix them because both are "the inflation." A story should say which one it means. This page means both, and it labels them.</p>
+
+<h2>Why dividing by the new level is smaller</h2>
+<p>The price rose by $18 from a base of $100, which is 18 percent of the old price. The same $18 is 18 divided by 118 of the new price, which is 15.254 percent, matching the purchasing power gap once rounding is aligned. A rise always looks smaller as a share of the new level than as a share of the old level. A fall works in the opposite direction. If the index went from 118 back to 100, the percent change would be negative 18 divided by 118, about negative 15.25 percent, not negative 18 percent. The base is the starting level of the comparison, not whichever number is larger.</p>
+<p>A one period move is also not an annual rate. If 18 percent happened over a year, the annual change is 18 percent. If it happened over a month, the annualized figure is a different calculation, shown on the <a href="{{ '/guides/annualizing-a-monthly-rate/' | url }}">monthly annualizing guide</a>. Headlines sometimes say "inflation" for a one month change and for a 12 month change in the same week. The arithmetic cannot repair a missing label. It can only compute the comparison that is actually specified.</p>
+
+<h2>A second, smaller move</h2>
+<p>Suppose the next period takes the index from 118 to 120. The difference is 2 index points. The percent change is 2 divided by 118, which is 0.016949..., or 1.69 percent when rounded to two decimals. It is not 2 percent. Two percent of 118 would be 2.36 index points, and the index did not rise by that much. Using 100 as the base again, because it was the original level, would give 2 divided by 100, or 2 percent, and that would be a comparison to the first period, not to the latest one. Adjacent periods use the latest starting level.</p>
+<p>Chained from the start, the index went from 100 to 120. That two step change is 20 percent, because 20 divided by 100 is 0.20. It is not 18 percent plus 1.69 percent as a simple sum if someone expects the sum to equal the total. 18 plus 1.69 is 19.69, which is close to 20 and not equal to it. Percent changes chain by multiplying factors. The factors here are 1.18 and then 120 divided by 118, which is 1.016949. The product is 1.20. Subtract 1 and the total change is 20 percent. Adding the percents drops the cross term, the 18 percent applied to the later 1.69 percent. For small moves the gap is tiny. For an 18 percent move it is visible, 0.31 percentage point in this example.</p>
+
+<h2>What an index does not say</h2>
+<p>The example does not say what bread, rent, or gasoline did. A basket can rise while one item in it falls. A household that buys a different mix can experience a different change than the official basket. The agency's methods, including how housing is measured and how seasonal adjustment works, live in the release, not in this page. A FiscalHour news story that quotes a CPI figure links the release and uses that figure. It should not be replaced by the 18 percent in this example.</p>
+<p>Wages are a separate series. A 2 percent rise in pay and an 18 percent rise in a price index do not combine into one number without a definition. One rough comparison is to divide the pay factor by the price factor. The <a href="{{ '/guides/nominal-and-real-return/' | url }}">real return guide</a> does that for a nominal rate and an inflation rate. The same shape works for a pay change and a price change, and it still needs both inputs stated.</p>
+<p>The check on this page is the division. 18 divided by 100 is 0.18. 100 divided by 118 is about 0.8475. Those two results answer different questions, and both belong in a careful reading of an inflation figure.</p>
