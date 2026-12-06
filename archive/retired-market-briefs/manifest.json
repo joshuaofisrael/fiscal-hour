@@ -1,0 +1,73 @@
+{
+  "compiledOn": "2026-12-06",
+  "note": "Short market and company notes merged into weekly briefs. Files here are the originals. Public URLs 301 to the weekly brief.",
+  "briefs": [
+    {
+      "slug": "2026-10-31-weekly-market-brief",
+      "retired": [
+        "2026-10-26-us-stocks-fall-as-oil-climbs",
+        "2026-10-27-b3-circuit-breaker-ibovespa",
+        "2026-10-27-brent-settles-lower-monday",
+        "2026-10-27-us-stocks-rise-anthropic-filing",
+        "2026-10-27-cadence-third-quarter-revenue",
+        "2026-10-28-brent-wti-settle-lower-tuesday",
+        "2026-10-28-us-stocks-close-higher-tuesday",
+        "2026-10-28-ups-third-quarter-revenue",
+        "2026-10-30-brent-wti-settle-thursday",
+        "2026-10-30-us-stocks-close-lower-thursday",
+        "2026-10-30-intel-fourth-quarter-outlook",
+        "2026-10-30-sandisk-eight-for-one-stock-split",
+        "2026-10-31-binance-security-incident",
+        "2026-10-31-brent-wti-settle-friday",
+        "2026-10-31-us-stocks-close-lower-friday",
+        "2026-10-31-chevron-third-quarter-results",
+        "2026-10-31-exxonmobil-third-quarter-results",
+        "2026-10-31-regeneron-third-quarter-results",
+        "2026-11-01-reddit-third-quarter-outlook"
+      ]
+    },
+    {
+      "slug": "2026-11-07-weekly-market-brief",
+      "retired": [
+        "2026-11-01-week-ahead-apple-boe-jobs",
+        "2026-11-03-apple-shares-slide-earnings-memory-costs",
+        "2026-11-03-sp500-falls-election-ai-spending-november-2026",
+        "2026-11-04-amd-record-q3-2026-data-center-sales-nearly-double",
+        "2026-11-04-datadog-shares-fall-q3-beat-q4-guidance",
+        "2026-11-04-oil-biggest-fall-since-april-democrats-midterm-sweep",
+        "2026-11-04-stock-futures-ai-shares-dollar-slide-democrats-midterms",
+        "2026-11-05-arthur-hayes-d-is-for-dilution-ai-ipo-bitcoin",
+        "2026-11-05-bank-of-england-raises-rate-to-4-percent-november-2026",
+        "2026-11-05-midterms-ai-data-center-k-shaped-trade-november-2026",
+        "2026-11-07-treasury-fincen-mexc-cut-off"
+      ]
+    },
+    {
+      "slug": "2026-11-14-weekly-market-brief",
+      "retired": [
+        "2026-11-08-october-cpi-week-ahead-fed-december-hike",
+        "2026-11-08-berkshire-hathaway-q3-2026-buybacks-cash",
+        "2026-11-09-whitehorse-finance-q3-distribution-2026",
+        "2026-11-09-kalepa-raises-75-million-series-b",
+        "2026-11-09-tg-therapeutics-raises-2026-revenue-outlook",
+        "2026-11-10-take-two-gta-vi-forecast",
+        "2026-11-10-us-stocks-rebound-oil-november-9",
+        "2026-11-12-anthropic-ipo-roadshow-price-range",
+        "2026-11-12-intuitive-machines-q3-2026-results",
+        "2026-11-12-stripe-completes-parafin-acquisition",
+        "2026-11-13-cerebras-q3-2026-results-microsoft-deal",
+        "2026-11-14-sec-proposes-executive-compensation-disclosure-overhaul"
+      ]
+    },
+    {
+      "slug": "2026-11-19-weekly-market-brief",
+      "retired": [
+        "2026-11-15-sp-500-week-ended-november-13-best-week-since-august",
+        "2026-11-15-week-ahead-retail-sales-nvidia-fomc-minutes-anthropic-ipo",
+        "2026-11-17-canaccord-uk-wealth-sale-daviau-take-private",
+        "2026-11-19-amazon-warns-nyc-delivery-bill-could-add-5-per-order-pop-ups",
+        "2026-11-19-anthropic-ipo-priced-83-above-range-980-million-shares"
+      ]
+    }
+  ]
+}

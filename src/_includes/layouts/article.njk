@@ -22,6 +22,9 @@ layout: layouts/base.njk
     {% endif %}
     <p class="last-updated">Last updated <time datetime="{{ (updatedAt or page.date) | isoDate }}">{{ (updatedAt or page.date) | displayDate }}</time></p>
     <p class="not-advice">Not investment advice. <a href="{{ '/disclaimer/' | url }}">Read the disclaimer</a>.</p>
+    {% if recordOfWeek %}
+    <p class="article-disclaimer" role="note">Weekly record for the week ending <time datetime="{{ recordOfWeek | isoDate }}">{{ recordOfWeek | displayDate }}</time>. Compiled on <time datetime="{{ (figuresCheckedOn or updatedAt) | isoDate }}">{{ (figuresCheckedOn or updatedAt) | displayDate }}</time> from the short notes this page replaces. Company figures are the ones those notes tied to a company release or filing. Index and commodity settlements are the ones those notes attributed to a named news service. This is not a live quote.</p>
+    {% endif %}
   </header>
   {% if disclaimer == "health" %}
   <p class="article-disclaimer" role="note">This is not health or medical advice. It is a report.</p>

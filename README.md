@@ -158,6 +158,10 @@ npm run indexnow
 
 [`.github/workflows/publish-scheduled.yml`](.github/workflows/publish-scheduled.yml) rebuilds and deploys `main` when a story's `publishAt` has come due. The crons are 11:05, 11:35, 15:05, 15:35, 19:05, 19:35, and 22:05 UTC. On 29 Oct 2026 London is UTC+0, so those first slots are 11:00, 15:00, and 19:00 London, with a half-hour retry and a 22:05 catch-up. The workflow does not edit the story. It runs the tests and the legal hold gate, then uploads the site. A missed earlier slot is still picked up by a later run the same day, because the build includes every story whose time has passed.
 
+## Weekly market briefs
+
+Short Markets notes, and the short company notes published with them, from October 26 through November 19, 2026 are merged into four weekly records in `src/content/posts/`. The original files are in `archive/retired-market-briefs/`. The build writes `_redirects` so each old article address returns 301 to the weekly record. Do not publish those archived files again as standalone posts.
+
 ## Layout
 
 ```text
