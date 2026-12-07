@@ -189,13 +189,45 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   assert.match(home, /static\.cloudflareinsights\.com/);
   assert.equal(site.gaMeasurementId, "G-MYEYDB0G8G");
   assert.match(home, /data-ga-measurement-id="G-MYEYDB0G8G"/);
-  const consentDefault = home.match(/gtag\('consent', 'default', \{[\s\S]*?\}\);/);
-  assert.ok(consentDefault, "missing consent default");
+  const gtagSrc = `https://www.googletagmanager.com/gtag/js?id=${site.gaMeasurementId}`;
+  const head = home.slice(0, home.indexOf("</head>"));
+  assert.ok(head.includes(gtagSrc));
+  assert.ok(head.indexOf(gtagSrc) < head.indexOf("<title>"));
+  const defaults = [...head.matchAll(/gtag\('consent', 'default', \{[\s\S]*?\}\);/g)].map((match) => match[0]);
+  assert.equal(defaults.length, 2);
   for (const key of ["ad_storage", "ad_user_data", "ad_personalization", "analytics_storage"]) {
-    assert.match(consentDefault[0], new RegExp(`'${key}': 'denied'`));
+    assert.match(defaults[0], new RegExp(`'${key}': 'denied'`));
   }
-  assert.doesNotMatch(home, /gtag\('config'/);
-  assert.doesNotMatch(home, /googletagmanager\.com\/gtag\/js/);
+  assert.match(defaults[0], /'wait_for_update': 500/);
+  for (const code of ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]) {
+    assert.match(defaults[0], new RegExp(`'${code}'`));
+  }
+  assert.match(defaults[1], /'analytics_storage': 'granted'/);
+  for (const key of ["ad_storage", "ad_user_data", "ad_personalization"]) {
+    assert.match(defaults[1], new RegExp(`'${key}': 'denied'`));
+  }
+  assert.doesNotMatch(defaults[1], /region/);
+  const declinedAt = head.indexOf("choice === 'declined'");
+  const acceptedAt = head.indexOf("choice === 'accepted'");
+  const configAt = head.indexOf(`gtag('config', '${site.gaMeasurementId}')`);
+  assert.ok(declinedAt !== -1 && acceptedAt !== -1 && configAt !== -1);
+  assert.ok(head.indexOf(defaults[0]) < head.indexOf(defaults[1]));
+  assert.ok(head.indexOf(defaults[1]) < declinedAt);
+  assert.ok(declinedAt < acceptedAt && acceptedAt < configAt);
+  assert.match(head, /fiscalhour-analytics-consent/);
+  assert.doesNotMatch(home, /ga-disable-/);
+  assert.doesNotMatch(home, /type="text\/plain"/);
+  const htmlPages = walk(path.join(root, "_site")).filter((file) => file.endsWith(".html"));
+  assert.ok(htmlPages.length > 10);
+  for (const file of htmlPages) {
+    const pageHtml = fs.readFileSync(file, "utf8");
+    const pageHead = pageHtml.slice(0, pageHtml.indexOf("</head>"));
+    assert.ok(pageHead.includes(gtagSrc), path.relative(root, file));
+    assert.ok(pageHead.includes(`gtag('config', '${site.gaMeasurementId}')`), path.relative(root, file));
+  }
+  for (const untouched of [feed, atom, sitemap, news, robots, ads, llms]) {
+    assert.doesNotMatch(untouched, /googletagmanager\.com/);
+  }
   assert.match(home, /id="consent-accept"/);
   assert.match(home, /id="consent-decline"/);
   assert.match(home, />Accept</);
@@ -251,6 +283,14 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   assert.match(privacy, /id="consent-allow"/);
   assert.match(privacy, /https:\/\/policies\.google\.com\/privacy/);
   assert.match(privacy, /analytics storage stays denied/);
+  assert.match(privacy, /Google Analytics loads on every visit/);
+  assert.match(privacy, /analytics cookies are set only after Accept/);
+  assert.match(privacy, /only cookieless pings are sent/);
+  assert.match(privacy, /analytics is on by default/);
+  assert.match(privacy, /https:\/\/tools\.google\.com\/dlpage\/gaoptout/);
+  assert.doesNotMatch(privacy, /not loaded until you choose Accept/);
+  assert.doesNotMatch(privacy, /is not loaded unless/i);
+  assert.doesNotMatch(privacy, /Google tag is not loaded/);
   assert.match(privacy, /Cloudflare Web Analytics beacon as the last script/);
   assert.match(advertising, /Google AdSense/);
   assert.match(advertising, /third-party/);

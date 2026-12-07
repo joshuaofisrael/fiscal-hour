@@ -2,27 +2,15 @@
   var STORAGE_KEY = "fiscalhour-analytics-consent";
   var ACCEPTED = "accepted";
   var DECLINED = "declined";
-  var DENIED = {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied",
-  };
 
-  function measurementId() {
-    var node = document.querySelector("script[data-ga-measurement-id]");
-    var id = node ? String(node.getAttribute("data-ga-measurement-id") || "") : "";
-    return /^G-[A-Z0-9]+$/.test(id) ? id : "";
-  }
-
-  function ensureGtag() {
+  function callGtag(command, action, params) {
     window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag !== "function") {
       window.gtag = function () {
         window.dataLayer.push(arguments);
       };
-      window.gtag("consent", "default", DENIED);
     }
+    window.gtag(command, action, params);
   }
 
   function storedChoice() {
@@ -60,47 +48,20 @@
     if (node) node.hidden = false;
   }
 
-  var loaded = false;
-
-  function loadAnalytics() {
-    var id = measurementId();
-    if (!id) return;
-    ensureGtag();
-    window.gtag("consent", "update", { analytics_storage: "granted" });
-    if (loaded) return;
-    var script = document.createElement("script");
-    script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-    document.head.appendChild(script);
-    window.gtag("js", new Date());
-    window.gtag("config", id);
-    loaded = true;
-  }
-
   function accept() {
     storeChoice(ACCEPTED);
     hideBanner();
-    loadAnalytics();
+    callGtag("consent", "update", { analytics_storage: "granted" });
   }
 
   function decline() {
     storeChoice(DECLINED);
     hideBanner();
+    callGtag("consent", "update", { analytics_storage: "denied" });
   }
 
-  function withdraw() {
-    storeChoice(DECLINED);
-    hideBanner();
-    ensureGtag();
-    window.gtag("consent", "update", DENIED);
-  }
-
-  ensureGtag();
   var choice = storedChoice();
-  if (choice === ACCEPTED) {
-    hideBanner();
-    loadAnalytics();
-  } else if (choice === DECLINED) {
+  if (choice === ACCEPTED || choice === DECLINED) {
     hideBanner();
   } else {
     showBanner();
@@ -114,18 +75,13 @@
         action = "accept";
         break;
       }
-      if (node.id === "consent-decline") {
+      if (node.id === "consent-decline" || node.id === "consent-withdraw") {
         action = "decline";
-        break;
-      }
-      if (node.id === "consent-withdraw") {
-        action = "withdraw";
         break;
       }
       node = node.parentNode;
     }
     if (action === "accept") accept();
     else if (action === "decline") decline();
-    else if (action === "withdraw") withdraw();
   });
 })();
