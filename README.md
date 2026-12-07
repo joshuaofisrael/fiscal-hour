@@ -8,10 +8,10 @@ Stories are informational. They are not investment advice, they do not recommend
 
 The publisher name in metadata and JSON-LD is **FiscalHour**. The legal name is printed only on the Terms, Privacy, Disclaimer, Copyright, Advertising disclosure, and Contact pages. It is not in the header, the home page, About, trust copy, or the footer. The footer has no copyright line.
 
-There is no third-party font host. Optional scripts stay off until configured in `src/_data/site.js`. Google Analytics 4 also waits for the visitor to accept:
+There is no third-party font host. Optional scripts stay off until configured in `src/_data/site.js`. Google Analytics 4 loads on every HTML page:
 
 - `cloudflareAnalyticsToken` — empty omits the Cloudflare Web Analytics beacon. The Content-Security-Policy still allows `static.cloudflareinsights.com`. The beacon stays the last script on the page.
-- `gaMeasurementId` — Google Analytics 4 measurement id. Consent Mode v2 defaults to denied (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`) before any tag configuration. Accept stores the choice and loads `gtag.js`. Decline stores the choice and loads nothing. Withdrawal is on the privacy policy.
+- `gaMeasurementId` — Google Analytics 4 measurement id. The tag loads from googletagmanager.com in the head. Consent Mode v2 denies analytics storage for the EEA, UK, and Switzerland, waits 500ms, then grants analytics storage everywhere else. Ad storage, ad user data, and ad personalization stay denied. A stored decline updates analytics storage to denied before the tag is configured. Accept stores the choice and grants analytics storage. Decline stores the choice and denies it. Withdrawal is on the privacy policy.
 - `adsenseClient` — empty omits the AdSense loader and the account meta tag. Set it to a `ca-pub-` id to enable them. `/ads.txt` stays a comment placeholder until then. The Content-Security-Policy allows `pagead2.googlesyndication.com` either way. There are no ad units.
 
 ## Develop

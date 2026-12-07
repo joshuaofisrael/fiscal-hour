@@ -1,6 +1,6 @@
 ---
 seoTitle: "Privacy Policy — FiscalHour"
-seoDescription: "The FiscalHour privacy policy explains contact messages, cookieless analytics, optional Google Analytics 4, and your consent choices."
+seoDescription: "The FiscalHour privacy policy explains contact messages, cookieless analytics, Google Analytics 4, and your consent choices."
 layout: layouts/page.njk
 title: Privacy
 kicker: Legal
@@ -17,10 +17,10 @@ legal: true
 <h2>Analytics</h2>
 <p>When a Cloudflare Web Analytics token is set in the site configuration, each page loads a cookieless Cloudflare Web Analytics beacon as the last script on the page. That beacon measures visits without a cookie and without an advertising tracker. Until a token is set, the beacon is omitted. Cloudflare describes the product in its <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> documentation.</p>
 <h3>Google Analytics 4</h3>
-<p>The site can also use Google Analytics 4, measurement ID {{ site.gaMeasurementId }}, a service from Google. The Google tag is not loaded until you choose Accept. Before any Google tag configuration, each page sets Google Consent Mode so ad storage, ad user data, ad personalization, and analytics storage are denied.</p>
-<p>If you choose Accept, this browser remembers that choice and loads the Google tag. Google Analytics 4 then collects how you use the site: pages viewed, the referring site, an approximate location derived from your IP address (Google Analytics 4 does not store the full IP address), browser and device type, and engagement such as how long a page stays in view. It sets first-party cookies named _ga and {{ site.gaCookieName }} to tell browsers and sessions apart. Google describes how it handles that information in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<p>If you choose Decline, this browser remembers that choice, analytics storage stays denied, and the Google tag is not loaded. The cookieless Cloudflare beacon still runs either way.</p>
-<p>To withdraw consent, use Withdraw analytics consent below. That stores a decline, sets analytics storage back to denied, and stops the Google tag from loading on later visits in this browser. Allow analytics turns it on again. Clearing site data for this site also forgets the choice and shows the banner the next time you visit.</p>
+<p>The site uses Google Analytics 4, measurement ID {{ site.gaMeasurementId }}, a service from Google. Google Analytics loads on every visit. Before the tag is configured, each page sets Google Consent Mode. Ad storage, ad user data, and ad personalization stay denied. In the EEA, UK and Switzerland, analytics storage starts denied. Elsewhere, analytics storage starts granted.</p>
+<p>In the EEA, UK and Switzerland, analytics cookies are set only after Accept, and before that only cookieless pings are sent. Elsewhere, analytics is on by default. Google Analytics 4 collects how you use the site: pages viewed, the referring site, an approximate location derived from your IP address (Google Analytics 4 does not store the full IP address), browser and device type, and engagement such as how long a page stays in view. When analytics cookies are allowed, it sets first-party cookies named _ga and {{ site.gaCookieName }} to tell browsers and sessions apart. Google describes how it handles that information in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>If you choose Accept, this browser remembers that choice and analytics storage is granted. If you choose Decline, this browser remembers that choice and analytics storage stays denied. A stored Decline is applied before the tag is configured on later visits. The cookieless Cloudflare beacon still runs either way.</p>
+<p>You can turn analytics off with Decline, with the cookie settings below, or with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>. Allow analytics turns it on again. Clearing site data for this site also forgets the choice and shows the banner the next time you visit.</p>
 <p class="consent-choices">
   <button type="button" class="consent-choice" id="consent-allow">Allow analytics</button>
   <button type="button" class="consent-choice" id="consent-withdraw">Withdraw analytics consent</button>
