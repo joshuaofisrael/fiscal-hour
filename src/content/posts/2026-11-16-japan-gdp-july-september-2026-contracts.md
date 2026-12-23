@@ -2,8 +2,8 @@
 title: Japan economy shrinks in July to September for the first time in four quarters
   as energy costs hit spending
 date: '2026-11-16T13:50:00.000Z'
-updatedAt: '2026-11-21'
-sitemapLastmod: 2026-11-21
+updatedAt: '2026-12-23'
+sitemapLastmod: 2026-12-23
 category: Economy
 summary: Real GDP fell at an annualised 0.1% against forecasts for growth of about
   0.3%. Consumer spending fell and net exports took 0.6 point off growth, though business
@@ -80,4 +80,4 @@ After the release the Nikkei 225 fell 0.62% and the yen traded around 159.76 per
 
 ## Background
 
-The contraction sits next to two decisions already reported here. On 30 October the [Bank of Japan kept the overnight call rate](/articles/2026-10-30-boj-holds-call-rate/) around 1.25%, which is the policy setting this GDP print arrived into. The US figure for a similar quarter is the [BEA advance estimate](/articles/2026-10-30-gdp-advance-third-quarter/), a different economy and a different agency. The next US release dates are on the [calendar](/calendar/). CNBC’s December hike probability, cited above, is a market price from 16 November, not a Bank of Japan announcement.
+The contraction sits next to two decisions already reported here. On 30 October the [Bank of Japan kept the overnight call rate](/articles/2026-10-30-boj-holds-call-rate/) around 1.25%, which is the policy setting this GDP print arrived into. The US figure for a similar quarter is the [BEA advance estimate](/articles/2026-10-30-gdp-advance-third-quarter/), a different economy and a different agency. Later US vintages of that quarter are on the [revision tracker](/data/revision-tracker/). The next US release dates are on the [calendar](/calendar/). CNBC’s December hike probability, cited above, is a market price from 16 November, not a Bank of Japan announcement.

@@ -577,6 +577,87 @@ a:hover {
   padding-left: 1.15rem;
 }
 
+.tracker-controls {
+  margin: 1.2rem 0 1.4rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.tracker-help,
+.share-status {
+  margin: 0 0 0.7rem;
+}
+
+.tracker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tracker-actions button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.7rem;
+}
+
+.tracker-actions button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--rule);
+}
+
+.tracker-chart {
+  margin: 0 0 1.6rem;
+  max-width: 100%;
+}
+
+.tracker-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.tracker-chart figcaption,
+.vintage-label {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.vintage-label {
+  display: block;
+}
+
+.tracker-table tr.is-target th,
+.tracker-table tr.is-target td {
+  background: var(--accent-soft);
+}
+
+.tracker-table caption {
+  caption-side: top;
+  text-align: left;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+.revision-tracker .prose,
+.revision-tracker .cite-this,
+.revision-tracker .check-another {
+  max-width: none;
+}
+
+.tracker-table time,
+.tracker-table th[scope="row"] a {
+  white-space: nowrap;
+}
+
+.source-list {
+  padding-left: 1.2rem;
+}
+
 .next-reads {
   margin: 1.6rem 0;
   padding-top: 0.9rem;

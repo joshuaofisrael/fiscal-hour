@@ -1,7 +1,7 @@
 ---
 title: 'CPI vs PCE: The Two Inflation Measures and Why the Fed Prefers PCE'
 date: '2026-11-11'
-updatedAt: '2026-11-11'
+updatedAt: '2026-12-23'
 category: Economy
 summary: How the Consumer Price Index and the PCE price index measure inflation, who
   publishes each, why they differ, what "core" means, and why the Fed's 2% target
@@ -107,6 +107,6 @@ The broader coverage and changing weights of the PCE index are the main reasons 
 
 ## The short version
 
-The CPI, from BLS, tracks out-of-pocket prices for urban consumers using a basket with fixed weights. It is never routinely revised, and it drives Social Security cost-of-living adjustments and tax brackets. The PCE price index, from BEA, covers a broader set of spending, including spending made on households' behalf such as employer-paid healthcare, and adjusts as buying patterns shift. It is the measure behind the Fed's 2% target. Expect PCE inflation to usually run a little below CPI inflation, and check whether a headline means headline or core, monthly or yearly.
+The CPI, from BLS, tracks out-of-pocket prices for urban consumers using a basket with fixed weights. It is never routinely revised, and it drives Social Security cost-of-living adjustments and tax brackets. That is one reason the [revision tracker](/data/revision-tracker/) compares GDP and payroll vintages and leaves CPI and PCE off the table. The PCE price index, from BEA, covers a broader set of spending, including spending made on households' behalf such as employer-paid healthcare, and adjusts as buying patterns shift. It is the measure behind the Fed's 2% target. Expect PCE inflation to usually run a little below CPI inflation, and check whether a headline means headline or core, monthly or yearly.
 
 [Source](https://www.bls.gov/cpi/questions-and-answers.htm)

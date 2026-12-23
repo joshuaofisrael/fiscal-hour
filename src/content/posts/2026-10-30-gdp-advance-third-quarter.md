@@ -4,7 +4,7 @@ seoDescription: "BEA's advance estimate put third-quarter real GDP growth at a 3
 title: "BEA said real GDP rose at a 3.4% annual rate in the third quarter"
 description: "The Bureau of Economic Analysis said real gross domestic product rose at a 3.4% annual rate in the third quarter, after 2.2% in the second. The figure is an advance estimate."
 date: 2026-10-30
-updatedAt: 2026-10-30
+updatedAt: 2026-12-23
 category: Economy
 tags:
   - growth
@@ -42,3 +42,5 @@ The price index for gross domestic purchases increased 3.0% in the third quarter
 Within investment, BEA said the increase was led by private inventories and by equipment. Inventories were led by wholesale trade and manufacturing, both concentrated in nondurable goods, using Census Bureau book-value data. Equipment was led by information processing equipment, mainly computers and peripheral equipment. Consumer spending rose in both services and goods. Services were led by health care, mainly hospitals and outpatient services, and by food services and accommodations. Goods were led by other nondurable goods, mainly prescription drugs.
 
 On government spending, BEA said the increase was more than accounted for by federal spending, led by nondefense consumption. It said that pattern mainly reflected sales of crude oil from the Strategic Petroleum Reserve. Those sales are deducted from government consumption. Third-quarter sales were smaller than second-quarter sales, so measured consumption rose. BEA said the oil sold by the government shows up in other parts of GDP, so the sales themselves have no direct effect on GDP. The decrease in exports was led by goods, particularly petroleum and related products. The largest contributor to imports was capital goods other than automotive.
+
+The 3.4% figure on this page is the advance estimate. Later BEA vintages, and the first-versus-latest comparison, are on the [revision tracker](/data/revision-tracker/).

@@ -1,0 +1,197 @@
+---
+layout: layouts/page.njk
+permalink: /data/revision-tracker/
+title: "How much did GDP and payrolls get revised after the first release?"
+seoTitle: "GDP and Payroll Revisions: First Print vs Latest"
+seoDescription: "Compare the first and latest BEA GDP and BLS payroll releases, with revision size, dates, previous vintage, CSV download and sources."
+description: "A reference table of first versus latest real GDP growth and nonfarm payroll changes, with release dates, previous vintages, and BEA, BLS and ALFRED sources."
+date: 2026-12-23
+updatedAt: 2026-12-23
+kind: revision-tracker
+kicker: "Data reference"
+---
+<p class="byline">By <a href="{{ '/about/' | url }}">FiscalHour</a></p>
+<p class="last-updated">Figures checked <time datetime="2026-12-23">December 23, 2026</time>. This page records published revisions. It is not a forecast, and it is not investment advice. <a href="{{ '/disclaimer/' | url }}">Read the disclaimer</a>.</p>
+
+<p>Official growth and jobs numbers are estimates. The Bureau of Economic Analysis publishes real GDP three times for a quarter, then can revise it again in the annual update. The Bureau of Labor Statistics publishes a first payroll change, then revises the prior two months as more employer reports arrive. This page lines those vintages up in one unit for each series, so a reader can see the first print, the previous vintage, and the latest figure without mixing annual rates with monthly job counts.</p>
+
+<p>The tables work without JavaScript. A later script can highlight a shared row and copy a link. The chart is an SVG drawn from the same rows as the tables. If a figure on this page and an agency page ever disagree, use the agency page.</p>
+
+<h2>A worked example, without a script</h2>
+<p>Take third-quarter 2026 real GDP. On 29 October 2026, <a href="https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026">BEA’s advance estimate</a> said real GDP rose at a 3.4% annual rate. On 25 November, the <a href="https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026">second estimate</a> raised that to 4.3%. On 23 December, the <a href="https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd">third estimate</a> left 4.3% unchanged. The first print was 3.4%. The previous vintage, the second estimate, was 4.3%. The latest figure is 4.3%. The revision from first to latest is 0.9 percentage point. All three figures are seasonally adjusted annual rates, so they can sit in one column.</p>
+<p>October payrolls follow the same pattern in a different unit. The <a href="https://www.bls.gov/news.release/archives/empsit_11062026.htm">6 November jobs report</a> first put the October change at 165,000. The <a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">4 December report</a> revised October to 144,000. The first print was 165,000. The previous vintage is that same first print, because October has had only one revision so far. The latest figure is 144,000. The revision is minus 21,000 jobs. November, released the same morning, is still on its first print of minus 6,000, so first, previous and latest are the same number until the January report.</p>
+
+<h2>How to read a row</h2>
+<ul>
+  <li><strong>First print</strong> is the figure in the agency’s first release for that period.</li>
+  <li><strong>Previous vintage</strong> is the published figure just before the latest one.</li>
+  <li><strong>Latest</strong> is the figure standing on the check date, 23 December 2026.</li>
+  <li><strong>Revision</strong> is latest minus first, in percentage points for GDP and in thousands of jobs for payrolls.</li>
+</ul>
+<p>A positive revision means the later estimate is higher than the first. A negative revision means it is lower. Neither sign is a market call. BEA and BLS revise because later source data arrived, not because a trader needed a signal. The first print is what people saw on release morning. The latest print is what the agency currently publishes. Both belong in a citation, with the date of the vintage.</p>
+
+<div class="tracker-controls" id="tracker-controls" hidden>
+  <p class="tracker-help" id="tracker-help">Show one series, or share a row. The tables below stay complete if this control is unused.</p>
+  <div class="tracker-actions">
+    <button type="button" data-series="all" aria-pressed="true">Both series</button>
+    <button type="button" data-series="gdp" aria-pressed="false">GDP only</button>
+    <button type="button" data-series="payrolls" aria-pressed="false">Payrolls only</button>
+    <button type="button" id="copy-share">Copy share link</button>
+  </div>
+  <p class="share-status" id="share-status" role="status"></p>
+</div>
+
+<section id="gdp" class="tracker-series" data-series="gdp" aria-labelledby="gdp-heading">
+  <h2 id="gdp-heading">Real GDP, first print against latest</h2>
+  <p>Each GDP figure is the percent change from the preceding quarter, seasonally adjusted at an annual rate, BEA series A191RL1. The latest column for the fourth quarter of 2025 and the first quarter of 2026 is the 30 September 2026 annual update, not the third estimate. ALFRED vintages of <a href="https://alfred.stlouisfed.org/series?seid=A191RL1Q225SBEA">A191RL1Q225SBEA</a> match these rates on the release dates listed.</p>
+  <div class="table-wrap">
+    <table class="schedule tracker-table">
+      <caption>Real GDP growth, first published estimate and latest published estimate, checked 23 December 2026</caption>
+      <thead>
+        <tr>
+          <th scope="col">Period</th>
+          <th scope="col">First print</th>
+          <th scope="col">First release</th>
+          <th scope="col">Previous vintage</th>
+          <th scope="col">Previous date</th>
+          <th scope="col">Latest</th>
+          <th scope="col">Latest date</th>
+          <th scope="col">Revision</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in revisionTracker.gdp %}
+        <tr id="gdp-{{ row.period }}" data-period="{{ row.period }}">
+          <th scope="row"><a href="?series=gdp&amp;period={{ row.period }}#gdp-{{ row.period }}">{{ row.period_label }}</a></th>
+          <td>{{ row.initial_value | oneDecimal }}%</td>
+          <td><time datetime="{{ row.initial_release_date }}">{{ row.initial_release_date }}</time></td>
+          <td>{{ row.previous_value | oneDecimal }}% <span class="vintage-label">{{ row.previous_label }}</span></td>
+          <td><time datetime="{{ row.previous_release_date }}">{{ row.previous_release_date }}</time></td>
+          <td>{{ row.latest_value | oneDecimal }}%</td>
+          <td><time datetime="{{ row.latest_release_date }}">{{ row.latest_release_date }}</time></td>
+          <td>{{ row.revision | oneDecimal }} pp</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <figure class="tracker-chart">
+    <svg viewBox="0 0 640 280" role="img" aria-labelledby="gdp-chart-title gdp-chart-desc">
+      <title id="gdp-chart-title">Real GDP, first print and latest estimate</title>
+      <desc id="gdp-chart-desc">Grouped bars for four quarters. Each pair shows the first published annual rate and the latest published annual rate.</desc>
+      <line x1="48" y1="24" x2="48" y2="230" stroke="#8c5a2b"></line>
+      <line x1="48" y1="230" x2="620" y2="230" stroke="#8c5a2b"></line>
+      <text x="8" y="34" font-size="11" fill="#3e4c5e">5%</text>
+      <text x="8" y="230" font-size="11" fill="#3e4c5e">0%</text>
+      {% for row in revisionTracker.gdp %}
+      {% set x = 80 + loop.index0 * 140 %}
+      {% set firstH = row.initial_value * 40 %}
+      {% set latestH = row.latest_value * 40 %}
+      <rect x="{{ x }}" y="{{ 230 - firstH }}" width="36" height="{{ firstH }}" fill="#0a3f73"></rect>
+      <rect x="{{ x + 42 }}" y="{{ 230 - latestH }}" width="36" height="{{ latestH }}" fill="#6a3b16"></rect>
+      <text x="{{ x }}" y="250" font-size="12" fill="#1b2430">{{ row.period }}</text>
+      <text x="{{ x }}" y="{{ 224 - firstH }}" font-size="11" fill="#1b2430">{{ row.initial_value | oneDecimal }}</text>
+      <text x="{{ x + 42 }}" y="{{ 224 - latestH }}" font-size="11" fill="#1b2430">{{ row.latest_value | oneDecimal }}</text>
+      {% endfor %}
+    </svg>
+    <figcaption>Navy bars are the first print. Brown bars are the latest estimate. Units are percent, seasonally adjusted annual rate. The drawing repeats the GDP table.</figcaption>
+  </figure>
+</section>
+
+<section id="payrolls" class="tracker-series" data-series="payrolls" aria-labelledby="payrolls-heading">
+  <h2 id="payrolls-heading">Nonfarm payrolls, first print against latest</h2>
+  <p>Each payroll figure is the monthly change in thousands of jobs, seasonally adjusted. BLS revises the prior two months in each Employment Situation. The latest column uses the 4 December 2026 release, which is also the current <a href="https://alfred.stlouisfed.org/series?seid=PAYEMS">ALFRED vintage of PAYEMS</a>. Monthly changes on this page match the archived BLS releases and the difference between consecutive PAYEMS levels in that vintage.</p>
+  <div class="table-wrap">
+    <table class="schedule tracker-table">
+      <caption>Nonfarm payroll monthly change, first published estimate and latest published estimate, checked 23 December 2026</caption>
+      <thead>
+        <tr>
+          <th scope="col">Period</th>
+          <th scope="col">First print</th>
+          <th scope="col">First release</th>
+          <th scope="col">Previous vintage</th>
+          <th scope="col">Previous date</th>
+          <th scope="col">Latest</th>
+          <th scope="col">Latest date</th>
+          <th scope="col">Revision</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in revisionTracker.payrolls %}
+        <tr id="payrolls-{{ row.period }}" data-period="{{ row.period }}">
+          <th scope="row"><a href="?series=payrolls&amp;period={{ row.period }}#payrolls-{{ row.period }}">{{ row.period_label }}</a></th>
+          <td>{{ row.initial_value }}</td>
+          <td><time datetime="{{ row.initial_release_date }}">{{ row.initial_release_date }}</time></td>
+          <td>{{ row.previous_value }} <span class="vintage-label">{{ row.previous_label }}</span></td>
+          <td><time datetime="{{ row.previous_release_date }}">{{ row.previous_release_date }}</time></td>
+          <td>{{ row.latest_value }}</td>
+          <td><time datetime="{{ row.latest_release_date }}">{{ row.latest_release_date }}</time></td>
+          <td>{{ row.revision }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <figure class="tracker-chart">
+    <svg viewBox="0 0 700 300" role="img" aria-labelledby="payroll-chart-title payroll-chart-desc">
+      <title id="payroll-chart-title">Nonfarm payrolls, first print and latest change</title>
+      <desc id="payroll-chart-desc">Grouped bars for May through November 2026. Each pair shows the first published monthly change and the latest published monthly change, in thousands of jobs.</desc>
+      <line x1="52" y1="24" x2="52" y2="250" stroke="#8c5a2b"></line>
+      <line x1="52" y1="176" x2="680" y2="176" stroke="#8c5a2b"></line>
+      <text x="6" y="34" font-size="11" fill="#3e4c5e">200</text>
+      <text x="10" y="180" font-size="11" fill="#3e4c5e">0</text>
+      <text x="4" y="214" font-size="11" fill="#3e4c5e">-40</text>
+      {% for row in revisionTracker.payrolls %}
+      {% set x = 70 + loop.index0 * 86 %}
+      {% set firstH = (row.initial_value if row.initial_value >= 0 else -row.initial_value) * 0.7 %}
+      {% set latestH = (row.latest_value if row.latest_value >= 0 else -row.latest_value) * 0.7 %}
+      {% set firstY = (176 - firstH) if row.initial_value >= 0 else 176 %}
+      {% set latestY = (176 - latestH) if row.latest_value >= 0 else 176 %}
+      <rect x="{{ x }}" y="{{ firstY }}" width="28" height="{{ firstH }}" fill="#0a3f73"></rect>
+      <rect x="{{ x + 32 }}" y="{{ latestY }}" width="28" height="{{ latestH }}" fill="#6a3b16"></rect>
+      <text x="{{ x }}" y="268" font-size="11" fill="#1b2430">{{ row.period | replace("2026-", "") }}</text>
+      {% endfor %}
+    </svg>
+    <figcaption>Navy bars are the first print. Brown bars are the latest monthly change, in thousands of jobs. The zero line is marked. May is 05, November is 11. The drawing repeats the payroll table.</figcaption>
+  </figure>
+</section>
+
+<h2>Why CPI and PCE are not on this page</h2>
+<p>The Consumer Price Index is not revised on a first-print, second-print, third-print calendar the way GDP and payrolls are. BLS can update seasonal factors, which is a different operation from a routine vintage revision of the same month’s first estimate. The PCE price index is revised, including with GDP and with the annual update, so a monthly first print and a later annual-update vintage are not the same comparison. This tracker only keeps series where the first published figure and the latest published figure measure the same period in the same unit, with a dated vintage for each step. CPI and PCE stay off the table for that reason. The next CPI, jobs, PCE and GDP dates remain on the <a href="{{ '/calendar/' | url }}">release calendar</a>.</p>
+
+<h2>A revision is not a trading signal</h2>
+<p>The first GDP or payroll print is incomplete. Later prints add source data. The revision column records that change. It does not say what a price will do, and it does not tell anyone to buy, sell or hold. FiscalHour stories that used a first print, such as the <a href="{{ '/articles/2026-10-30-gdp-advance-third-quarter/' | url }}">third-quarter GDP advance estimate</a>, remain reports of what the agency said that morning. This page is the later record of how those official figures moved.</p>
+
+<aside class="check-another">
+  <h2>Related reporting</h2>
+  <ul>
+    <li><a href="{{ '/calendar/' | url }}">Release calendar</a> for the next CPI, jobs, PCE, GDP and FOMC dates.</li>
+    <li><a href="{{ '/articles/2026-10-30-gdp-advance-third-quarter/' | url }}">BEA’s third-quarter GDP advance estimate</a>, the 3.4% first print.</li>
+    <li><a href="{{ '/articles/2026-11-11-waller-50-basis-point-hike-if-core-cpi-hot/' | url }}">Christopher Waller’s 11 November remarks</a>, which cited the first October payroll print of 165,000.</li>
+    <li><a href="{{ '/articles/2026-11-07-bessent-jobs-reindustrialization/' | url }}">Scott Bessent on the October jobs report</a>.</li>
+    <li><a href="{{ '/category/economy/' | url }}">Economy</a> for later releases.</li>
+  </ul>
+</aside>
+
+<h2>Cite this</h2>
+<aside class="cite-this">
+  <p>FiscalHour, “GDP and payroll revision tracker,” <a href="https://fiscalhour.com/data/revision-tracker/">https://fiscalhour.com/data/revision-tracker/</a>, figures checked 23 December 2026. GDP rates are copied from BEA news releases and checked against ALFRED vintages of A191RL1Q225SBEA. Payroll changes are copied from BLS Employment Situation releases and checked against ALFRED vintages of PAYEMS. If you rely on a figure, cite the agency vintage and its date. This table is a copy, and a later release can change a latest figure after we last checked.</p>
+  <p><a href="{{ '/data/revision-tracker/revisions.csv' | url }}">Download the same rows as a CSV</a> (series, period, first print, previous vintage, latest, revision, dates and sources). The file is the tables on this page, not a separate dataset.</p>
+</aside>
+
+<h2>Questions</h2>
+{% for item in revisionTracker.faq %}
+<h3>{{ item.question }}</h3>
+<p>{{ item.answer }}</p>
+{% endfor %}
+
+<h2>Sources</h2>
+<ol class="source-list">
+  {% for source in revisionTracker.sources %}
+  <li>
+    <a href="{{ source.url }}">{{ source.title }}</a>
+    <span class="source-meta">{{ source.publisher }} · <time datetime="{{ source.date }}">{{ source.date }}</time></span>
+  </li>
+  {% endfor %}
+</ol>
+<p>BEA’s <a href="https://www.bea.gov/data/gdp/gross-domestic-product">GDP page</a> lists the vintage history file for quarterly estimates. BLS keeps archived Employment Situation releases on its <a href="https://www.bls.gov/bls/news-release/empsit.htm">news release archive</a>. FRED republishes the current GDP series at <a href="https://fred.stlouisfed.org/series/A191RL1Q225SBEA">A191RL1Q225SBEA</a>.</p>

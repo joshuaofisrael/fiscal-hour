@@ -54,6 +54,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("src/assets");
 
   eleventyConfig.addFilter("displayDate", formatDisplayDate);
+  eleventyConfig.addFilter("oneDecimal", (value) => Number(value).toFixed(1));
   eleventyConfig.addFilter("isoDate", toIso);
   eleventyConfig.addFilter("rfc822", toRfc822);
   eleventyConfig.addFilter("isFreshNews", (value) => isFreshNews(value));

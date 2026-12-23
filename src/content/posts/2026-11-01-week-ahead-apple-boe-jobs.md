@@ -4,7 +4,7 @@ seoDescription: "Scheduled for the week of 2 November 2026: Apple's results on M
 title: "The week ahead: Apple results, euro inflation, the Bank of England and US jobs"
 description: "Apple reports on Monday, Eurostat publishes October flash inflation on Wednesday, the Bank of England announces its rate decision on Thursday and the US jobs report follows on Friday, according to official calendars."
 date: 2026-11-01
-updatedAt: 2026-11-01
+updatedAt: 2026-12-23
 category: Markets
 tags:
   - week-ahead
@@ -53,6 +53,6 @@ Wednesday, 4 November: Eurostat's flash estimate of euro area inflation for Octo
 
 Thursday, 5 November: the [Bank of England](https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates) is due to publish its Monetary Policy Committee decision and minutes together with its November Monetary Policy Report. The Bank's site lists Bank Rate at 3.75% ahead of the announcement.
 
-Friday, 6 November: the US Bureau of Labor Statistics plans to release the Employment Situation report for October at 8:30 a.m. Eastern time, 1:30 p.m. in London, according to its [release schedule](https://www.bls.gov/schedule/news_release/empsit.htm). The report includes nonfarm payrolls and the unemployment rate.
+Friday, 6 November: the US Bureau of Labor Statistics plans to release the Employment Situation report for October at 8:30 a.m. Eastern time, 1:30 p.m. in London, according to its [release schedule](https://www.bls.gov/schedule/news_release/empsit.htm). The report includes nonfarm payrolls and the unemployment rate. After that first print, later revisions are recorded on the [revision tracker](/data/revision-tracker/).
 
 This is a calendar of scheduled events, not a forecast of their outcomes. It is not investment advice.
