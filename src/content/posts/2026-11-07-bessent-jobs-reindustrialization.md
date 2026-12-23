@@ -2,7 +2,7 @@
 seoTitle: "Bessent cites nearly 400,000 private-sector jobs in three months"
 title: "Bessent frames jobs report as re-industrialization gathering force"
 date: 2026-11-07
-updatedAt: '2026-11-11T19:15:00.000Z'
+updatedAt: '2026-12-23'
 category: Economy
 disclaimer: financial
 summary: "Scott Bessent said American companies created nearly 400,000 private-sector jobs in three months and that manufacturing employment has risen by over 100,000 in 2026."
@@ -44,6 +44,6 @@ In a [full-length X post](https://x.com/SecScottBessent/status/21187447817696586
 
 The figures and framing are the Treasury Secretary's political and economic interpretation of the official jobs report. They are not an independent audit of BLS microdata. Markets separately debated December Federal Reserve odds after the release; Bessent's post does not itself set Fed policy.
 
-Fiscal Hour does not give investment advice. For the primary quote, use Bessent's [6 November post](https://x.com/SecScottBessent/status/2118744781769658655) and compare it with the Bureau of Labor Statistics release itself.
+Fiscal Hour does not give investment advice. For the primary quote, use Bessent's [6 November post](https://x.com/SecScottBessent/status/2118744781769658655) and compare it with the Bureau of Labor Statistics release itself. The first October payroll print and later BLS revisions are on the [revision tracker](/data/revision-tracker/).
 
 Bessent later set out the administration's approach to China in [remarks at a National Committee on U.S.-China Relations gala](/articles/2026-11-11-treasury-bessent-us-china-gala-remarks/), saying the objective is to de-risk, not to decouple.

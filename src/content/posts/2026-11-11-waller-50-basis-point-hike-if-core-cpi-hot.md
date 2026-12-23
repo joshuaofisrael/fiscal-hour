@@ -2,7 +2,7 @@
 title: Waller says a 50 basis-point December hike should be considered if core CPI
   stays at 0.3%
 date: '2026-11-11T14:45:00.000Z'
-updatedAt: '2026-11-11T14:45:00.000Z'
+updatedAt: '2026-12-23'
 category: Economy
 summary: In a London speech hours before the October CPI release, Fed Governor Christopher
   Waller said he still favours a 25 basis-point December increase, but a hotter core
@@ -56,3 +56,5 @@ Waller said he had supported holding the policy rate at the most recent FOMC mee
 On inflation, he called September's data "bad" and "no silver lining," citing monthly PCE inflation of 0.5% and 3.7% over 12 months, and core PCE of 0.3% and 3.1% over 12 months. He said more than 70% of the components of core PCE service prices had 12-month increases above 3% in September, and he pointed to staff research on AI-related price pressures and on energy shocks feeding through to core inflation for longer than in the past.
 
 Those comments were a policy outlook from one governor, delivered before that afternoon's CPI release. They are not a committee decision and are not advice about any investment.
+
+Waller’s 165,000 figure is the first October payroll print. BLS later revised that month. The first-versus-latest comparison is on the [revision tracker](/data/revision-tracker/).

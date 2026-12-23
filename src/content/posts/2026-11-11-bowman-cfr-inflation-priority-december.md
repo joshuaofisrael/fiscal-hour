@@ -2,7 +2,7 @@
 title: Bowman says bringing inflation down remains a priority ahead of the December
   meeting
 date: '2026-11-11T18:00:00.000Z'
-updatedAt: '2026-11-11T18:00:00.000Z'
+updatedAt: '2026-12-23'
 category: Economy
 summary: In a 10 November speech at the Council on Foreign Relations, Fed Vice Chair
   for Supervision Michelle Bowman said inflation progress has stalled, core PCE is
@@ -51,3 +51,5 @@ On prices, Bowman said "today's consumer price index data suggest that 12-month 
 She also said financial conditions had tightened a bit, with lower equity prices, higher private interest rates and a stronger dollar, and that she is watching financing for the AI buildout, including her estimate that AI-related debt is on track to exceed $800 billion this year. Monetary policy, she said, "is not on a preset course." Before the December meeting the Fed will receive the October PCE report and the November employment report. "Today, I am seeing signs that inflation pressures are persisting, while labor market conditions appear to be firming. This indicates that there is still work to do to bring inflation closer to 2 percent."
 
 Bowman did not, in these remarks, call for a specific December rate change.
+
+Her first-half GDP figure is a reading of already published quarters. How those BEA estimates moved after the first print is on the [revision tracker](/data/revision-tracker/).
