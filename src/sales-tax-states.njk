@@ -1,0 +1,59 @@
+---
+layout: layouts/page.njk
+permalink: /sales-tax/states/
+title: "State sales tax rates and how local taxes stack"
+seoTitle: "State Sales Tax Rates and Local Stacking"
+seoDescription: "State-by-state sales tax rates and how city, county, and district taxes stack, each linked to an official state revenue department source with a last-checked date."
+description: "A state-by-state guide to state sales tax rates and how local rates stack, sourced from official state revenue department pages."
+date: 2026-12-31
+updatedAt: 2026-12-31
+sitemapLastmod: 2026-12-31
+kind: sales-tax
+kicker: "Sales tax rates"
+---
+<p class="byline">By <a href="{{ '/about/' | url }}">FiscalHour</a></p>
+<p class="last-updated">Rates checked <time datetime="{{ salesTax.checked }}">{{ salesTax.checkedDisplay }}</time>. Part of the <a href="{{ '/sales-tax/' | url }}">sales tax rates</a> hub. Not tax advice. <a href="{{ '/disclaimer/' | url }}">Read the disclaimer</a>.</p>
+
+<p>This table lists every state and the District of Columbia. A state rate appears only when FiscalHour read that figure on the linked official page or rate file. Where the agency page explains local stacking but does not print a single statewide percentage in the text we could open, the rate cell says “Confirm on source,” and the local column still summarizes what that page says about locals.</p>
+
+<p>Delaware’s Division of Revenue describes a Gross Receipts Tax on the seller rather than a consumer retail sales tax; that row is marked “None” for a consumer sales tax rate. Other states without a verified printed rate still link the revenue department so you can read the current rule there.</p>
+
+<div class="table-wrap">
+  <table class="schedule">
+    <caption class="visually-hidden">State sales tax rates and local stacking notes, checked {{ salesTax.checkedDisplay }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">State</th>
+        <th scope="col">State rate</th>
+        <th scope="col">How local rates stack</th>
+        <th scope="col">Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in salesTax.states %}
+      <tr>
+        <th scope="row">{{ row.name }}</th>
+        <td>{% if row.stateRate %}{{ row.stateRate }}{% else %}Confirm on source{% endif %}</td>
+        <td>{{ row.localStack }}</td>
+        <td><a href="{{ row.source.url }}">{{ row.source.title }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p>{{ salesTax.verifiedStateCount }} of {{ salesTax.states.length }} rows carry a verified state-rate figure (including Delaware’s “None”). The rest keep the official link and leave the percentage to the agency page.</p>
+
+<aside class="check-another">
+  <h2>Check a city</h2>
+  <ul>
+    <li><a href="{{ '/sales-tax/cities/' | url }}">Large-city combined rates</a> with official sources.</li>
+    <li><a href="{{ '/sales-tax/' | url }}">Sales tax rates hub</a>.</li>
+    <li><a href="{{ '/topics/personal-finance/' | url }}">Personal Finance</a> topic hub.</li>
+  </ul>
+</aside>
+
+<h2>Cite this</h2>
+<aside class="cite-this">
+  <p>FiscalHour, “State sales tax rates and how local taxes stack,” <a href="https://fiscalhour.com/sales-tax/states/">https://fiscalhour.com/sales-tax/states/</a>, rates checked {{ salesTax.checkedDisplay }}. Each row links the state revenue department page used for that line. Prefer the agency page if the two ever disagree.</p>
+</aside>

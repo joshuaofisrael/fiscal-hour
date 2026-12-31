@@ -1,0 +1,74 @@
+---
+layout: layouts/page.njk
+permalink: /sales-tax/
+title: "U.S. sales tax rates: state guide and major cities"
+seoTitle: "U.S. Sales Tax Rates by State and Major City"
+seoDescription: "State sales tax rates and how local taxes stack, plus combined rates for large U.S. cities, each linked to an official state revenue department source."
+description: "A sourced guide to state sales tax rates, how local rates stack, and combined rates for large U.S. cities, taken from official state revenue department pages."
+date: 2026-12-31
+updatedAt: 2026-12-31
+sitemapLastmod: 2026-12-31
+kind: sales-tax
+kicker: "Sales tax rates"
+---
+<p class="byline">By <a href="{{ '/about/' | url }}">FiscalHour</a></p>
+<p class="last-updated">Rates checked <time datetime="{{ salesTax.checked }}">{{ salesTax.checkedDisplay }}</time>. This hub is a copy of official rate pages, not tax advice. <a href="{{ '/disclaimer/' | url }}">Read the disclaimer</a>.</p>
+
+<p>Retail sales tax in the United States is usually a state rate plus any local rate that applies where the sale is sourced. Some states forbid local sales taxes. A few have no general consumer sales tax at all. This hub links a <a href="{{ '/sales-tax/states/' | url }}">state-by-state guide</a> and <a href="{{ '/sales-tax/cities/' | url }}">city pages</a> only where an official state revenue department page or rate file prints the figure FiscalHour quotes.</p>
+
+<p>FiscalHour does not maintain a ZIP-code database. When an agency publishes only an interactive locator, this guide links that agency and leaves the number out rather than inventing one. If a linked agency page and this site disagree, use the agency page.</p>
+
+<h2>Start here</h2>
+<ul>
+  <li><a href="{{ '/sales-tax/states/' | url }}">State sales tax rates and how local taxes stack</a> — {{ salesTax.states.length }} states and the District of Columbia, each with an official source link.</li>
+  <li><a href="{{ '/sales-tax/cities/' | url }}">Combined rates for large U.S. cities</a> — {{ salesTax.verifiedCityCount }} city pages with a printed official combined rate.</li>
+</ul>
+
+<h2>How local rates stack</h2>
+<p>A combined rate is not a second tax on top of a mystery total. In most states it is arithmetic: the state rate, plus county or city locals, plus any transit or district tax the statute allows for that address. Kentucky and Michigan are examples on this hub where the state page says local units do not impose sales tax, so the state rate is the rate. Pennsylvania is the opposite pattern for two named places: the state page adds 1% in Allegheny County and 2% in Philadelphia on top of the 6% state rate.</p>
+<p>California’s statewide rate is 7.25% on the CDTFA rate page, and district taxes raise the combined rate in many cities. Texas’s Comptroller page puts the state rate at 6.25% and caps local additions at 2%, for a maximum combined rate of 8.25%. North Carolina’s Department of Revenue publishes a county table that already adds the 4.75% state rate to local and transit pieces.</p>
+
+<div class="table-wrap">
+  <table class="schedule">
+    <caption class="visually-hidden">City pages with a verified combined sales tax rate</caption>
+    <thead>
+      <tr>
+        <th scope="col">City</th>
+        <th scope="col">Combined rate</th>
+        <th scope="col">State</th>
+        <th scope="col">Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for city in salesTax.cities %}
+      <tr>
+        <th scope="row"><a href="{{ ('/sales-tax/cities/' ~ city.slug ~ '/') | url }}">{{ city.name }}</a></th>
+        <td>{{ city.combinedDisplay or city.combinedRate }}</td>
+        <td>{{ city.state }}</td>
+        <td><a href="{{ city.source.url }}">{{ city.source.publisher }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<aside class="check-another">
+  <h2>Related reading</h2>
+  <ul>
+    <li><a href="{{ '/topics/personal-finance/' | url }}">Personal Finance</a> hub for household money stories.</li>
+    <li><a href="{{ '/category/personal-finance/' | url }}">Personal Finance</a> desk.</li>
+    <li><a href="{{ '/calendar/' | url }}">Economic release calendar</a> for CPI, jobs, and Fed dates.</li>
+    <li><a href="{{ '/sources-ethics/' | url }}">Sources &amp; Ethics</a> for how FiscalHour cites primary documents.</li>
+  </ul>
+</aside>
+
+<h2>Cite this</h2>
+<aside class="cite-this">
+  <p>FiscalHour, “U.S. sales tax rates,” <a href="https://fiscalhour.com/sales-tax/">https://fiscalhour.com/sales-tax/</a>, rates checked {{ salesTax.checkedDisplay }}. Figures are copied from the state revenue department pages linked on each state and city page. If you rely on a rate, cite that agency page. This hub is a copy, and a publisher can change a rate after we last checked.</p>
+</aside>
+
+<h2>Questions</h2>
+{% for item in salesTax.faq %}
+<h3>{{ item.question }}</h3>
+<p>{{ item.answer }}</p>
+{% endfor %}
