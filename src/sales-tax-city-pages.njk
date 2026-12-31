@@ -1,0 +1,42 @@
+---
+pagination:
+  data: salesTax.cities
+  size: 1
+  alias: city
+  addAllPagesToCollections: true
+permalink: "/sales-tax/cities/{{ city.slug }}/"
+layout: layouts/page.njk
+kind: sales-tax
+kicker: "Sales tax rates"
+date: 2026-12-31
+updatedAt: 2026-12-31
+sitemapLastmod: 2026-12-31
+---
+<p class="byline">By <a href="{{ '/about/' | url }}">FiscalHour</a></p>
+<p class="last-updated">Rate checked <time datetime="{{ salesTax.checked }}">{{ salesTax.checkedDisplay }}</time>. Part of the <a href="{{ '/sales-tax/' | url }}">sales tax rates</a> hub. Not tax advice. <a href="{{ '/disclaimer/' | url }}">Read the disclaimer</a>.</p>
+
+<p>The combined general sales tax rate FiscalHour verified for <strong>{{ city.name }}</strong>, {{ city.state }}, is <strong>{{ city.combinedDisplay or city.combinedRate }}</strong>. That figure comes from <a href="{{ city.source.url }}">{{ city.source.title }}</a>, published by {{ city.source.publisher }}.</p>
+
+<h2>How that rate is built</h2>
+<p>{{ city.breakdown }}</p>
+{% if city.notes %}
+<p>{{ city.notes }}</p>
+{% endif %}
+
+<h2>Source</h2>
+<ul class="sources-list">
+  <li><a href="{{ city.source.url }}">{{ city.source.title }}</a> — {{ city.source.publisher }}, checked <time datetime="{{ city.source.date }}">{{ salesTax.checkedDisplay }}</time>.</li>
+</ul>
+
+<aside class="check-another">
+  <h2>Check another rate</h2>
+  <ul>
+    <li><a href="{{ '/sales-tax/cities/' | url }}">All city pages in this guide</a>.</li>
+    <li><a href="{{ '/sales-tax/states/' | url }}">{{ city.state }} and other state rates</a>.</li>
+    <li><a href="{{ '/sales-tax/' | url }}">Sales tax rates hub</a>.</li>
+  </ul>
+</aside>
+
+<aside class="cite-this">
+  <p>FiscalHour, “{{ city.name }} sales tax rate,” <a href="https://fiscalhour.com/sales-tax/cities/{{ city.slug }}/">https://fiscalhour.com/sales-tax/cities/{{ city.slug }}/</a>, rate checked {{ salesTax.checkedDisplay }}. Prefer the linked {{ city.source.publisher }} page if the two ever disagree.</p>
+</aside>

@@ -1,0 +1,49 @@
+---
+layout: layouts/page.njk
+permalink: /sales-tax/cities/
+title: "Sales tax rates in large U.S. cities"
+seoTitle: "Sales Tax Rates in Large U.S. Cities"
+seoDescription: "Combined sales tax rates for large U.S. cities, each taken from an official state revenue department page or rate file with a last-checked date."
+description: "Combined sales tax rates for large U.S. cities where an official state revenue source prints the figure, with links and a last-checked date."
+date: 2026-12-31
+updatedAt: 2026-12-31
+sitemapLastmod: 2026-12-31
+kind: sales-tax
+kicker: "Sales tax rates"
+---
+<p class="byline">By <a href="{{ '/about/' | url }}">FiscalHour</a></p>
+<p class="last-updated">Rates checked <time datetime="{{ salesTax.checked }}">{{ salesTax.checkedDisplay }}</time>. Part of the <a href="{{ '/sales-tax/' | url }}">sales tax rates</a> hub. Not tax advice. <a href="{{ '/disclaimer/' | url }}">Read the disclaimer</a>.</p>
+
+<p>These city pages cover large U.S. cities only when a state revenue department page or official rate file prints a combined rate for the city or its county. Cities that require an interactive ZIP or address locator, without a printable city line FiscalHour could verify, are left out. That keeps the list shorter than a ZIP database and avoids invented numbers.</p>
+
+<div class="table-wrap">
+  <table class="schedule">
+    <caption class="visually-hidden">Large-city combined sales tax rates with official sources</caption>
+    <thead>
+      <tr>
+        <th scope="col">City</th>
+        <th scope="col">Combined rate</th>
+        <th scope="col">State</th>
+        <th scope="col">Checked</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for city in salesTax.cities %}
+      <tr>
+        <th scope="row"><a href="{{ ('/sales-tax/cities/' ~ city.slug ~ '/') | url }}">{{ city.name }}</a></th>
+        <td>{{ city.combinedDisplay or city.combinedRate }}</td>
+        <td>{{ city.state }}</td>
+        <td><time datetime="{{ salesTax.checked }}">{{ salesTax.checkedDisplay }}</time></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<aside class="check-another">
+  <h2>Also in this guide</h2>
+  <ul>
+    <li><a href="{{ '/sales-tax/states/' | url }}">State rates and local stacking</a>.</li>
+    <li><a href="{{ '/sales-tax/' | url }}">Sales tax rates hub</a>.</li>
+  </ul>
+</aside>
