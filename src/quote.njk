@@ -1,0 +1,76 @@
+---
+seoTitle: "Request a Quote — FiscalHour"
+seoDescription: "Request a price quote from FiscalHour for advertising, sponsorship, or other paid work. No payment is taken on this site; we reply by email with a quote."
+layout: layouts/page.njk
+title: Request a quote
+kicker: Contact
+summary: Ask for a price quote. No payment is taken on this site.
+permalink: /quote/
+formAction: "https://formsubmit.co"
+---
+<p>Use this form for advertising, sponsorship, or any other paid work with {{ site.name }}. Prices are quoted on request. This is a quote request, not a purchase. No payment is taken on this site. After you submit, we reply by email with a price and, if you accept, handle payment by invoice off this site.</p>
+<form id="quote-form" class="contact-form" action="{{ site.contactFormEndpoint }}" method="post" accept-charset="UTF-8">
+  <input type="hidden" name="_subject" value="FiscalHour quote request">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="{{ '/quote/thanks/' | absoluteUrl }}">
+  <input type="hidden" name="_ready" id="quote-ready" value="">
+  <p class="contact-honey" aria-hidden="true">
+    <label for="quote-honey">Leave this field empty</label>
+    <input id="quote-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" value="">
+  </p>
+  <p>
+    <label for="quote-name">Name</label>
+    <input id="quote-name" name="name" type="text" autocomplete="name" required maxlength="200">
+  </p>
+  <p>
+    <label for="quote-email">Email</label>
+    <input id="quote-email" name="email" type="email" autocomplete="email" required maxlength="200">
+  </p>
+  <p>
+    <label for="quote-want">What they want</label>
+    <input id="quote-want" name="what_they_want" type="text" required maxlength="300" value="Advertising or sponsorship">
+  </p>
+  <p>
+    <label for="quote-details">Details / notes</label>
+    <textarea id="quote-details" name="details" maxlength="5000" rows="8" placeholder="Audience, timing, format, budget range, or other context that helps with a quote."></textarea>
+  </p>
+  <p class="form-check">
+    <label for="quote-ack">
+      <input id="quote-ack" name="quote_acknowledgement" type="checkbox" value="yes" required>
+      This is a quote request, not a purchase. No payment is taken on this site.
+    </label>
+  </p>
+  <p id="quote-status" class="form-status" role="status"></p>
+  <button type="submit">Request a quote</button>
+</form>
+<p>Messages are emailed to the site owner only so we can reply with a quote. Read the <a href="{{ '/privacy/' | url }}">privacy policy</a> and the <a href="{{ '/advertising/' | url }}">advertising disclosure</a>.</p>
+<script>
+(function () {
+  var form = document.getElementById("quote-form");
+  var ready = document.getElementById("quote-ready");
+  var status = document.getElementById("quote-status");
+  var want = document.getElementById("quote-want");
+  if (!form || !ready) return;
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var preset = params.get("want") || params.get("product");
+    if (preset && want) want.value = preset.slice(0, 300);
+  } catch (err) {}
+  var opened = Date.now();
+  var waitMs = 3000;
+  window.setTimeout(function () { ready.value = "1"; }, waitMs);
+  form.addEventListener("submit", function (event) {
+    var honey = form.querySelector("[name='_honey']");
+    if (honey && honey.value) {
+      event.preventDefault();
+      return;
+    }
+    if (Date.now() - opened < waitMs) {
+      event.preventDefault();
+      if (status) status.textContent = "Please wait a few seconds, then send the request again.";
+      return;
+    }
+    if (status) status.textContent = "";
+  });
+})();
+</script>

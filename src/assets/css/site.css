@@ -660,6 +660,19 @@ a:hover {
   padding: 0.55rem 0.65rem;
 }
 
+.contact-form .form-check label {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  font-weight: 500;
+}
+
+.contact-form .form-check input[type="checkbox"] {
+  width: auto;
+  margin-top: 0.2rem;
+  flex: 0 0 auto;
+}
+
 .contact-form button {
   justify-self: start;
   font: inherit;
