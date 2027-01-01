@@ -1,4 +1,6 @@
-const CHECKED = "2026-11-20";
+import { annotateReleaseRows, asOfDateText } from "../../lib/release-status.js";
+
+const CHECKED = "2027-01-01";
 
 const blsCpi = {
   series: "CPI",
@@ -7,7 +9,7 @@ const blsCpi = {
   release_time: "8:30 a.m.",
   source_title: "Schedule of Releases for the Consumer Price Index",
   source_url: "https://www.bls.gov/schedule/news_release/cpi.htm",
-  time_note: "The BLS table prints 08:30 AM and does not label a time zone. Checked 20 Nov 2026.",
+  time_note: "The BLS table prints 08:30 AM and does not label a time zone. Rechecked 1 Jan 2027.",
   checked: CHECKED,
 };
 
@@ -18,16 +20,25 @@ const blsJobs = {
   release_time: "8:30 a.m.",
   source_title: "Schedule of Releases for the Employment Situation",
   source_url: "https://www.bls.gov/schedule/news_release/empsit.htm",
-  time_note: "The BLS table prints 08:30 AM and does not label a time zone. Checked 20 Nov 2026.",
+  time_note: "The BLS table prints 08:30 AM and does not label a time zone. Rechecked 1 Jan 2027.",
   checked: CHECKED,
 };
 
-const bea = {
+const bea2026 = {
   agency: "U.S. Bureau of Economic Analysis",
   release_time: "8:30 a.m.",
   source_title: "BEA release schedule",
   source_url: "https://www.bea.gov/news/schedule/full",
-  time_note: "The BEA schedule prints 8:30 AM and does not label a time zone. Checked 20 Nov 2026. The schedule page lists releases through 23 Dec 2026 and does not list 2027 dates.",
+  time_note: "The BEA schedule prints 8:30 AM and does not label a time zone. The 2026 full schedule still lists the 23 Dec 2026 releases. Rechecked 1 Jan 2027.",
+  checked: CHECKED,
+};
+
+const bea2027 = {
+  agency: "U.S. Bureau of Economic Analysis",
+  release_time: "8:30 a.m.",
+  source_title: "BEA 2027 release schedule",
+  source_url: "https://www.bea.gov/news/schedule/next-year",
+  time_note: "The BEA 2027 schedule prints 8:30 AM and does not label a time zone. Rechecked 1 Jan 2027.",
   checked: CHECKED,
 };
 
@@ -44,7 +55,7 @@ const fedDecember = {
   agency: "Federal Reserve Board",
   source_title: "Federal Reserve Board calendar, December 2026",
   source_url: "https://www.federalreserve.gov/newsevents/2026-december.htm",
-  time_note: "Times are printed on the Board's December 2026 calendar. That page does not label a time zone. The page says it was last updated 24 June 2025. Checked 20 Nov 2026.",
+  time_note: "Times are printed on the Board's December 2026 calendar. That page does not label a time zone. The page says it was last updated 24 June 2025. Rechecked 1 Jan 2027.",
   checked: CHECKED,
 };
 
@@ -55,7 +66,7 @@ const pmms = {
   release_time: "12:00 p.m. ET",
   source_title: "PMMS publication calendar (PDF)",
   source_url: "https://www.freddiemac.com/pmms/docs/PMMS_Publication_Calendar.pdf",
-  time_note: "Freddie Mac's PMMS page says results are released at 12 p.m. ET, on Thursday, or on Wednesday when a U.S. holiday falls on a Thursday. Dates are the publication calendar. Checked 20 Nov 2026.",
+  time_note: "Freddie Mac's PMMS page says results are released at 12 p.m. ET, on Thursday, or on Wednesday when a U.S. holiday falls on a Thursday. Dates are the publication calendar. Rechecked 1 Jan 2027.",
   checked: CHECKED,
 };
 
@@ -65,7 +76,7 @@ function row(base, fields) {
 
 const rows = [
   row(blsCpi, { reference_period: "October 2026", release_date: "2026-11-10", status: "released" }),
-  row(blsCpi, { reference_period: "November 2026", release_date: "2026-12-10", status: "scheduled", next: true }),
+  row(blsCpi, { reference_period: "November 2026", release_date: "2026-12-10", status: "released" }),
   row(blsCpi, { reference_period: "December 2026", release_date: "2027-01-13", status: "scheduled" }),
   row(blsCpi, { reference_period: "January 2027", release_date: "2027-02-11", status: "scheduled" }),
   row(blsCpi, { reference_period: "February 2027", release_date: "2027-03-10", status: "scheduled" }),
@@ -80,7 +91,7 @@ const rows = [
   row(blsCpi, { reference_period: "November 2027", release_date: "2027-12-10", status: "scheduled" }),
 
   row(blsJobs, { reference_period: "October 2026", release_date: "2026-11-06", status: "released" }),
-  row(blsJobs, { reference_period: "November 2026", release_date: "2026-12-04", status: "scheduled", next: true }),
+  row(blsJobs, { reference_period: "November 2026", release_date: "2026-12-04", status: "released" }),
   row(blsJobs, { reference_period: "December 2026", release_date: "2027-01-08", status: "scheduled" }),
   row(blsJobs, { reference_period: "January 2027", release_date: "2027-02-05", status: "scheduled" }),
   row(blsJobs, { reference_period: "February 2027", release_date: "2027-03-05", status: "scheduled" }),
@@ -94,49 +105,215 @@ const rows = [
   row(blsJobs, { reference_period: "October 2027", release_date: "2027-11-05", status: "scheduled" }),
   row(blsJobs, { reference_period: "November 2027", release_date: "2027-12-03", status: "scheduled" }),
 
-  row(bea, {
+  row(bea2026, {
     series: "PCE",
     event: "Personal Income and Outlays",
     reference_period: "September 2026",
     release_date: "2026-10-29",
     status: "released",
   }),
-  row(bea, {
+  row(bea2026, {
     series: "PCE",
     event: "Personal Income and Outlays",
     reference_period: "October 2026",
     release_date: "2026-11-25",
-    status: "scheduled",
-    next: true,
+    status: "released",
   }),
-  row(bea, {
+  row(bea2026, {
     series: "PCE",
     event: "Personal Income and Outlays",
     reference_period: "November 2026",
     release_date: "2026-12-23",
+    status: "released",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "December 2026",
+    release_date: "2027-01-28",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "January 2027",
+    release_date: "2027-02-25",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "February 2027",
+    release_date: "2027-03-31",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "March 2027",
+    release_date: "2027-04-29",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "April 2027",
+    release_date: "2027-05-27",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "May 2027",
+    release_date: "2027-06-25",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "June 2027",
+    release_date: "2027-07-29",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "July 2027",
+    release_date: "2027-08-25",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "August 2027",
+    release_date: "2027-09-30",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "September 2027",
+    release_date: "2027-10-28",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "October 2027",
+    release_date: "2027-11-24",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "PCE",
+    event: "Personal Income and Outlays",
+    reference_period: "November 2027",
+    release_date: "2027-12-22",
     status: "scheduled",
   }),
 
-  row(bea, {
+  row(bea2026, {
     series: "GDP",
     event: "Gross domestic product, advance estimate",
     reference_period: "3rd quarter 2026",
     release_date: "2026-10-29",
     status: "released",
   }),
-  row(bea, {
+  row(bea2026, {
     series: "GDP",
     event: "Gross domestic product, second estimate, and corporate profits",
     reference_period: "3rd quarter 2026",
     release_date: "2026-11-25",
-    status: "scheduled",
-    next: true,
+    status: "released",
   }),
-  row(bea, {
+  row(bea2026, {
     series: "GDP",
     event: "Gross domestic product, third estimate, with industry, corporate profits, state GDP and state personal income",
     reference_period: "3rd quarter 2026",
     release_date: "2026-12-23",
+    status: "released",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, advance estimate, 4th quarter and year 2026",
+    reference_period: "4th quarter and year 2026",
+    release_date: "2027-01-28",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, second estimate, 4th quarter and year 2026",
+    reference_period: "4th quarter and year 2026",
+    release_date: "2027-02-25",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, third estimate, with industry, corporate profits, state GDP and state personal income",
+    reference_period: "4th quarter and year 2026",
+    release_date: "2027-03-31",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, advance estimate",
+    reference_period: "1st quarter 2027",
+    release_date: "2027-04-29",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, second estimate, and corporate profits",
+    reference_period: "1st quarter 2027",
+    release_date: "2027-05-27",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, third estimate, with industry, corporate profits, state GDP and state personal income",
+    reference_period: "1st quarter 2027",
+    release_date: "2027-06-25",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, advance estimate",
+    reference_period: "2nd quarter 2027",
+    release_date: "2027-07-29",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, second estimate, and corporate profits",
+    reference_period: "2nd quarter 2027",
+    release_date: "2027-08-25",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, third estimate, with industry, corporate profits, state GDP and state personal income",
+    reference_period: "2nd quarter 2027",
+    release_date: "2027-09-30",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, advance estimate",
+    reference_period: "3rd quarter 2027",
+    release_date: "2027-10-28",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, second estimate, and corporate profits",
+    reference_period: "3rd quarter 2027",
+    release_date: "2027-11-24",
+    status: "scheduled",
+  }),
+  row(bea2027, {
+    series: "GDP",
+    event: "Gross domestic product, third estimate, with industry, corporate profits, state GDP and state personal income",
+    reference_period: "3rd quarter 2027",
+    release_date: "2027-12-22",
     status: "scheduled",
   }),
 
@@ -146,22 +323,21 @@ const rows = [
     release_date: "2026-10-28",
     release_time: "",
     status: "released",
-    time_note: "The FOMC calendar lists the meeting. It does not print a clock time on the year page. Minutes were released 18 Nov 2026. Page last update 18 Nov 2026. Checked 20 Nov 2026.",
+    time_note: "The FOMC calendar lists the meeting. It does not print a clock time on the year page. Minutes were released 18 Nov 2026. Page last update 9 Dec 2026. Rechecked 1 Jan 2027.",
   }),
   row(fedDecember, {
     event: "FOMC meeting",
     reference_period: "December 8-9, 2026",
     release_date: "2026-12-09",
     release_time: "2:00 p.m.",
-    status: "scheduled",
-    next: true,
+    status: "released",
   }),
   row(fedDecember, {
     event: "FOMC press conference",
     reference_period: "December 8-9, 2026 meeting",
     release_date: "2026-12-09",
     release_time: "2:30 p.m.",
-    status: "scheduled",
+    status: "released",
   }),
   row(fedDecember, {
     event: "FOMC minutes",
@@ -176,7 +352,7 @@ const rows = [
     release_date: "2027-01-27",
     release_time: "",
     status: "tentative",
-    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 18 Nov 2026.",
+    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 9 Dec 2026.",
   }),
   row(fedCalendar, {
     event: "FOMC meeting (tentative)",
@@ -184,7 +360,7 @@ const rows = [
     release_date: "2027-03-17",
     release_time: "",
     status: "tentative",
-    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 18 Nov 2026.",
+    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 9 Dec 2026.",
   }),
   row(fedCalendar, {
     event: "FOMC meeting (tentative)",
@@ -192,7 +368,7 @@ const rows = [
     release_date: "2027-04-28",
     release_time: "",
     status: "tentative",
-    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 18 Nov 2026.",
+    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 9 Dec 2026.",
   }),
   row(fedCalendar, {
     event: "FOMC meeting (tentative)",
@@ -200,7 +376,7 @@ const rows = [
     release_date: "2027-06-09",
     release_time: "",
     status: "tentative",
-    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 18 Nov 2026.",
+    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 9 Dec 2026.",
   }),
   row(fedCalendar, {
     event: "FOMC meeting (tentative)",
@@ -208,7 +384,7 @@ const rows = [
     release_date: "2027-07-28",
     release_time: "",
     status: "tentative",
-    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 18 Nov 2026.",
+    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 9 Dec 2026.",
   }),
   row(fedCalendar, {
     event: "FOMC meeting (tentative)",
@@ -216,7 +392,7 @@ const rows = [
     release_date: "2027-09-15",
     release_time: "",
     status: "tentative",
-    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 18 Nov 2026.",
+    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 9 Dec 2026.",
   }),
   row(fedCalendar, {
     event: "Calendar text: Monetary Policy Strategy Meeting",
@@ -224,7 +400,7 @@ const rows = [
     release_date: "2027-10-27",
     release_time: "",
     status: "tentative",
-    time_note: "The 2027 calendar places the words Monetary Policy Strategy Meeting beside October 26-27. It does not describe that entry as a rate decision. Dates are tentative. Page last update 18 Nov 2026.",
+    time_note: "The 2027 calendar places the words Monetary Policy Strategy Meeting beside October 26-27. It does not describe that entry as a rate decision. Dates are tentative. Page last update 9 Dec 2026.",
   }),
   row(fedCalendar, {
     event: "FOMC meeting (tentative)",
@@ -232,7 +408,7 @@ const rows = [
     release_date: "2027-11-17",
     release_time: "",
     status: "tentative",
-    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 18 Nov 2026.",
+    time_note: "The 2027 list gives dates only. The Fed says each date is tentative until confirmed at the meeting immediately preceding it. Page last update 9 Dec 2026.",
   }),
   row(fedCalendar, {
     event: "FOMC meeting (tentative)",
@@ -240,42 +416,89 @@ const rows = [
     release_date: "2028-01-26",
     release_time: "",
     status: "tentative",
-    time_note: "The FOMC calendar notes a two-day meeting for January 25-26, 2028. It gives no clock time. Page last update 18 Nov 2026.",
+    time_note: "The FOMC calendar notes a two-day meeting for January 25-26, 2028. It gives no clock time. Page last update 9 Dec 2026.",
   }),
 
+  row(pmms, { reference_period: "Week ending 18 Nov 2026", release_date: "2026-11-19", status: "released" }),
+  row(pmms, { reference_period: "Week ending 24 Nov 2026", release_date: "2026-11-25", status: "released" }),
+  row(pmms, { reference_period: "Week ending 2 Dec 2026", release_date: "2026-12-03", status: "released" }),
+  row(pmms, { reference_period: "Week ending 9 Dec 2026", release_date: "2026-12-10", status: "released" }),
+  row(pmms, { reference_period: "Week ending 16 Dec 2026", release_date: "2026-12-17", status: "released" }),
+  row(pmms, { reference_period: "Week ending 23 Dec 2026", release_date: "2026-12-24", status: "released" }),
   row(pmms, {
-    reference_period: "Week ending 18 Nov 2026",
-    release_date: "2026-11-19",
-    status: "released",
-  }),
-  row(pmms, {
-    reference_period: "Week ending 24 Nov 2026",
-    release_date: "2026-11-25",
+    reference_period: "Week ending 30 Dec 2026",
+    release_date: "2026-12-31",
     status: "scheduled",
-    next: true,
   }),
-  row(pmms, { reference_period: "Week ending 2 Dec 2026", release_date: "2026-12-03", status: "scheduled" }),
-  row(pmms, { reference_period: "Week ending 9 Dec 2026", release_date: "2026-12-10", status: "scheduled" }),
-  row(pmms, { reference_period: "Week ending 16 Dec 2026", release_date: "2026-12-17", status: "scheduled" }),
-  row(pmms, { reference_period: "Week ending 23 Dec 2026", release_date: "2026-12-24", status: "scheduled" }),
-  row(pmms, { reference_period: "Week ending 30 Dec 2026", release_date: "2026-12-31", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 6 Jan 2027", release_date: "2027-01-07", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 13 Jan 2027", release_date: "2027-01-14", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 20 Jan 2027", release_date: "2027-01-21", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 27 Jan 2027", release_date: "2027-01-28", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 3 Feb 2027", release_date: "2027-02-04", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 10 Feb 2027", release_date: "2027-02-11", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 17 Feb 2027", release_date: "2027-02-18", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 24 Feb 2027", release_date: "2027-02-25", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 3 Mar 2027", release_date: "2027-03-04", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 10 Mar 2027", release_date: "2027-03-11", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 17 Mar 2027", release_date: "2027-03-18", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 24 Mar 2027", release_date: "2027-03-25", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 31 Mar 2027", release_date: "2027-04-01", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 7 Apr 2027", release_date: "2027-04-08", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 14 Apr 2027", release_date: "2027-04-15", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 21 Apr 2027", release_date: "2027-04-22", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 28 Apr 2027", release_date: "2027-04-29", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 5 May 2027", release_date: "2027-05-06", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 12 May 2027", release_date: "2027-05-13", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 19 May 2027", release_date: "2027-05-20", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 26 May 2027", release_date: "2027-05-27", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 2 Jun 2027", release_date: "2027-06-03", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 9 Jun 2027", release_date: "2027-06-10", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 16 Jun 2027", release_date: "2027-06-17", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 23 Jun 2027", release_date: "2027-06-24", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 30 Jun 2027", release_date: "2027-07-01", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 7 Jul 2027", release_date: "2027-07-08", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 14 Jul 2027", release_date: "2027-07-15", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 21 Jul 2027", release_date: "2027-07-22", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 28 Jul 2027", release_date: "2027-07-29", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 4 Aug 2027", release_date: "2027-08-05", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 11 Aug 2027", release_date: "2027-08-12", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 18 Aug 2027", release_date: "2027-08-19", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 25 Aug 2027", release_date: "2027-08-26", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 1 Sep 2027", release_date: "2027-09-02", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 8 Sep 2027", release_date: "2027-09-09", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 15 Sep 2027", release_date: "2027-09-16", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 22 Sep 2027", release_date: "2027-09-23", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 29 Sep 2027", release_date: "2027-09-30", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 6 Oct 2027", release_date: "2027-10-07", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 13 Oct 2027", release_date: "2027-10-14", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 20 Oct 2027", release_date: "2027-10-21", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 27 Oct 2027", release_date: "2027-10-28", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 3 Nov 2027", release_date: "2027-11-04", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 9 Nov 2027", release_date: "2027-11-10", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 17 Nov 2027", release_date: "2027-11-18", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 23 Nov 2027", release_date: "2027-11-24", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 1 Dec 2027", release_date: "2027-12-02", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 8 Dec 2027", release_date: "2027-12-09", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 15 Dec 2027", release_date: "2027-12-16", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 22 Dec 2027", release_date: "2027-12-23", status: "scheduled" }),
+  row(pmms, { reference_period: "Week ending 29 Dec 2027", release_date: "2027-12-30", status: "scheduled" }),
 ];
 
 const faq = [
   {
     question: "When is the next CPI report?",
     answer:
-      "The BLS schedule lists the November 2026 Consumer Price Index for 10 December 2026 at 8:30 a.m. The October 2026 CPI was released on 10 November 2026. The schedule table prints the clock time and does not label a time zone.",
+      "The BLS schedule lists the December 2026 Consumer Price Index for 13 January 2027 at 8:30 a.m. The November 2026 CPI was released on 10 December 2026. The schedule table prints the clock time and does not label a time zone.",
   },
   {
     question: "When is the next jobs report?",
     answer:
-      "The BLS Employment Situation schedule lists the November 2026 report for 4 December 2026 at 8:30 a.m. The October 2026 report was released on 6 November 2026.",
+      "The BLS Employment Situation schedule lists the December 2026 report for Friday 8 January 2027 at 8:30 a.m. The November 2026 report was released on 4 December 2026.",
   },
   {
     question: "What time does Freddie Mac publish the mortgage survey?",
     answer:
-      "Freddie Mac says the Primary Mortgage Market Survey is released at 12 p.m. ET, on Thursday, or on Wednesday when a U.S. holiday falls on Thursday. Its publication calendar lists 25 November 2026 as the next date after 19 November 2026.",
+      "Freddie Mac says the Primary Mortgage Market Survey is released at 12 p.m. ET, on Thursday, or on Wednesday when a U.S. holiday falls on Thursday. The 31 December 2026 survey date is past; the publication calendar lists 7 January 2027 as the next date.",
   },
   {
     question: "Does this calendar say what the Fed will decide?",
@@ -338,11 +561,23 @@ const endReads = [
   },
 ];
 
+const seriesOrder = ["CPI", "Jobs report", "PCE", "GDP", "FOMC", "PMMS"];
+const annotatedRows = annotateReleaseRows(rows, undefined, seriesOrder);
+
 export default {
   checked: CHECKED,
-  rows,
+  asOf: asOfDateText(),
+  rows: annotatedRows,
   faq,
   midReads,
   endReads,
-  seriesOrder: ["CPI", "Jobs report", "PCE", "GDP", "FOMC", "PMMS"],
+  seriesOrder,
+  officialSources: [
+    { agency: "U.S. Bureau of Labor Statistics", title: "CPI release schedule", url: "https://www.bls.gov/schedule/news_release/cpi.htm" },
+    { agency: "U.S. Bureau of Labor Statistics", title: "Employment Situation release schedule", url: "https://www.bls.gov/schedule/news_release/empsit.htm" },
+    { agency: "U.S. Bureau of Economic Analysis", title: "BEA release schedule (current year)", url: "https://www.bea.gov/news/schedule/full" },
+    { agency: "U.S. Bureau of Economic Analysis", title: "BEA release schedule (next year)", url: "https://www.bea.gov/news/schedule/next-year" },
+    { agency: "Federal Reserve Board", title: "FOMC calendars", url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" },
+    { agency: "Freddie Mac", title: "PMMS publication calendar (PDF)", url: "https://www.freddiemac.com/pmms/docs/PMMS_Publication_Calendar.pdf" },
+  ],
 };

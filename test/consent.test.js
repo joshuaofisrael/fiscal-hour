@@ -6,7 +6,14 @@ import { test } from "node:test";
 
 const source = fs.readFileSync(path.resolve(import.meta.dirname, "../src/assets/js/consent.js"), "utf8");
 
-function harness({ choice, measurementId = "G-MYEYDB0G8G", defineGtag = true } = {}) {
+function harness({
+  choice,
+  measurementId = "G-MYEYDB0G8G",
+  cfToken = "c44e6c72bf1a4ddda7fa732f5219678c",
+  defineGtag = true,
+  gpc = false,
+  href = "https://fiscalhour.com/calendar/?utm=x&email=a@b.c",
+} = {}) {
   const timeline = [];
   const storage = new Map();
   if (choice) storage.set("fiscalhour-analytics-consent", choice);
@@ -18,7 +25,7 @@ function harness({ choice, measurementId = "G-MYEYDB0G8G", defineGtag = true } =
     },
   };
   const buttons = {};
-  for (const id of ["consent-accept", "consent-decline", "consent-withdraw", "consent-allow"]) {
+  for (const id of ["consent-accept", "consent-decline", "consent-withdraw", "consent-allow", "consent-cookie-settings"]) {
     buttons[id] = { id, parentNode: banner };
   }
   const listeners = {};
@@ -30,14 +37,22 @@ function harness({ choice, measurementId = "G-MYEYDB0G8G", defineGtag = true } =
     },
     querySelector(selector) {
       if (selector === "script[data-ga-measurement-id]") {
-        return { getAttribute: () => measurementId };
+        return { getAttribute: (name) => (name === "data-ga-measurement-id" ? measurementId : null) };
+      }
+      if (selector === "script[data-cf-analytics-token]") {
+        return cfToken ? { getAttribute: (name) => (name === "data-cf-analytics-token" ? cfToken : null) } : null;
       }
       return null;
     },
     createElement() {
-      return { async: false, src: "" };
+      return { async: false, defer: false, src: "", setAttribute() {} };
     },
     head: {
+      appendChild(node) {
+        timeline.push(["script", node.src]);
+      },
+    },
+    body: {
       appendChild(node) {
         timeline.push(["script", node.src]);
       },
@@ -53,8 +68,11 @@ function harness({ choice, measurementId = "G-MYEYDB0G8G", defineGtag = true } =
       getItem: (key) => (storage.has(key) ? storage.get(key) : null),
       setItem: (key, value) => storage.set(key, String(value)),
     },
+    navigator: { globalPrivacyControl: gpc },
+    location: { href, pathname: "/calendar/", origin: "https://fiscalhour.com" },
+    URL,
   };
-  sandbox.window = { dataLayer: [], document };
+  sandbox.window = { dataLayer: [], document, location: sandbox.location };
   if (defineGtag) {
     sandbox.window.gtag = function () {
       timeline.push(["gtag", Array.from(arguments)]);
@@ -93,7 +111,7 @@ test("decline stores the choice and loads nothing", () => {
   page.click("consent-decline");
   assert.equal(page.storage.get("fiscalhour-analytics-consent"), "declined");
   assert.equal(page.banner.hidden, true);
-  assert.deepEqual(gtagCalls(page.timeline), []);
+  assert.deepEqual(gtagCalls(page.timeline).filter((call) => call[0] === "config"), []);
   assert.equal(page.timeline.some((entry) => entry[0] === "script"), false);
 });
 
@@ -105,7 +123,9 @@ test("accept grants analytics storage and only then loads gtag.js", () => {
   const updateAt = page.timeline.findIndex(
     (entry) => entry[0] === "gtag" && entry[1][0] === "consent" && entry[1][1] === "update",
   );
-  const scriptAt = page.timeline.findIndex((entry) => entry[0] === "script");
+  const scriptAt = page.timeline.findIndex(
+    (entry) => entry[0] === "script" && String(entry[1]).includes("googletagmanager.com/gtag/js"),
+  );
   const configAt = page.timeline.findIndex((entry) => entry[0] === "gtag" && entry[1][0] === "config");
   assert.ok(updateAt !== -1 && scriptAt !== -1 && configAt !== -1);
   assert.ok(updateAt < scriptAt);
@@ -113,7 +133,14 @@ test("accept grants analytics storage and only then loads gtag.js", () => {
   assert.deepEqual(plain(page.timeline[updateAt][1][2]), { analytics_storage: "granted" });
   assert.equal(page.timeline[scriptAt][1], "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G");
   assert.equal(page.timeline[configAt][1][1], "G-MYEYDB0G8G");
-  assert.equal(page.timeline.filter((entry) => entry[0] === "script").length, 1);
+  assert.deepEqual(plain(page.timeline[configAt][1][2]), {
+    anonymize_ip: true,
+    page_location: "https://fiscalhour.com/calendar/",
+  });
+  assert.equal(
+    page.timeline.some((entry) => entry[0] === "script" && String(entry[1]).includes("cloudflareinsights.com")),
+    true,
+  );
 });
 
 test("a remembered accept loads the tag without the banner", () => {
@@ -151,15 +178,21 @@ test("allowing analytics from the privacy control loads the tag once", () => {
   const page = harness({ choice: "declined" });
   page.click("consent-allow");
   assert.equal(page.storage.get("fiscalhour-analytics-consent"), "accepted");
-  assert.equal(page.timeline.filter((entry) => entry[0] === "script").length, 1);
+  assert.equal(
+    page.timeline.filter((entry) => entry[0] === "script" && String(entry[1]).includes("googletagmanager.com")).length,
+    1,
+  );
   page.click("consent-allow");
-  assert.equal(page.timeline.filter((entry) => entry[0] === "script").length, 1);
+  assert.equal(
+    page.timeline.filter((entry) => entry[0] === "script" && String(entry[1]).includes("googletagmanager.com")).length,
+    1,
+  );
 });
 
 test("an invalid measurement id never loads the tag", () => {
   const page = harness({ measurementId: "UA-1" });
   page.click("consent-accept");
-  assert.equal(page.timeline.some((entry) => entry[0] === "script"), false);
+  assert.equal(page.timeline.some((entry) => entry[0] === "script" && String(entry[1]).includes("googletagmanager")), false);
   assert.equal(gtagCalls(page.timeline).some((call) => call[0] === "config"), false);
 });
 
@@ -183,4 +216,11 @@ test("the consent stub sets denied defaults before config when gtag is missing",
     page.timeline.some((entry) => entry[0] === "script" && entry[1].includes("id=G-MYEYDB0G8G")),
     true,
   );
+});
+
+test("GPC is treated as decline before any analytics script loads", () => {
+  const page = harness({ gpc: true });
+  assert.equal(page.storage.get("fiscalhour-analytics-consent"), "declined");
+  assert.equal(page.banner.hidden, true);
+  assert.equal(page.timeline.some((entry) => entry[0] === "script"), false);
 });
