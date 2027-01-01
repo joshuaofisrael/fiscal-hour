@@ -3,27 +3,38 @@ layout: layouts/page.njk
 permalink: /calendar/
 title: "When is the next CPI report, jobs report, PCE, GDP and Fed meeting?"
 seoTitle: "When Is the Next CPI, Jobs Report, PCE, GDP and Fed Meeting?"
-seoDescription: "Next CPI, jobs, PCE, GDP, FOMC and Freddie Mac dates, copied from the BLS, BEA, Fed and Freddie Mac schedules."
+seoDescription: "Next CPI is 13 January 2027, jobs 8 January, PCE and GDP 28 January. FOMC next is 26-27 January; Freddie Mac next is 7 January."
 description: "Official release dates for CPI, the jobs report, PCE, GDP, the next FOMC meeting and Freddie Mac’s mortgage survey, with the agency, time and source."
 date: 2026-11-20
-updatedAt: 2026-11-20
+updatedAt: 2027-01-01
+sitemapLastmod: 2027-01-01
 kind: calendar
 kicker: "Release calendar"
 ---
 <p class="byline">By <a href="{{ '/about/' | url }}">FiscalHour</a></p>
-<p class="last-updated">Dates checked <time datetime="2026-11-20">November 20, 2026</time>. This page lists schedules. It is not a forecast, and it is not investment advice. <a href="{{ '/disclaimer/' | url }}">Read the disclaimer</a>.</p>
+<p class="last-updated">Agency dates last checked <time datetime="{{ releaseCalendar.checked }}">{{ releaseCalendar.checked }}</time>. Upcoming versus past is computed from the build clock in America/New_York (as of <time datetime="{{ releaseCalendar.asOf }}">{{ releaseCalendar.asOf }}</time>), not from a hand-edited “next” flag. This page lists schedules. It is not a forecast, and it is not investment advice. <a href="{{ '/disclaimer/' | url }}">Read the disclaimer</a>.</p>
 
-<p>Four releases sit on top of the week ahead, using only the dates those agencies had posted on 20 November 2026. On Wednesday 25 November the <a href="https://www.bea.gov/news/schedule/full">Bureau of Economic Analysis schedule</a> lists two 8:30 a.m. reports: the second estimate of third-quarter GDP, and personal income and outlays for October, which is the release that carries the PCE price index. The same morning is not a Freddie Mac Thursday. <a href="https://www.freddiemac.com/pmms/docs/PMMS_Publication_Calendar.pdf">Freddie Mac’s publication calendar</a> puts the next Primary Mortgage Market Survey on Wednesday 25 November, and the <a href="https://www.freddiemac.com/pmms">PMMS page</a> says the survey comes out at 12 p.m. ET, moving to Wednesday when a U.S. holiday falls on Thursday.</p>
+<p>Correction, 1 January 2027: the live calendar still listed the 30 December FOMC minutes and the 31 December Freddie Mac survey as “next” after those dates had passed. Those rows are now marked released when their America/New_York release time is past, and the next flags are recomputed from the current date.</p>
 
-<p>The next jobs report is the November Employment Situation. The <a href="https://www.bls.gov/schedule/news_release/empsit.htm">BLS schedule</a> lists it for Friday 4 December at 8:30 a.m. The next CPI, also for November, is on the <a href="https://www.bls.gov/schedule/news_release/cpi.htm">CPI schedule</a> for Thursday 10 December at 8:30 a.m. The October CPI, already out, is the one <a href="{{ '/articles/2026-11-11-october-cpi-0-4-percent-core-holds-0-3/' | url }}">FiscalHour reported at 0.4%</a>.</p>
+<p>Fed week is over. The <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">FOMC statement</a> came out at 2:00 p.m. on 9 December, with the December <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Summary of Economic Projections</a>, and FiscalHour covered the decision in its <a href="https://fiscalhour.com/articles/2026-12-10-fed-hikes-to-4-4-25-percent-12-0-vote-dot-plot-two-more-hikes-2027-warsh-inflation-too-high/">10 December story</a>. Minutes of that meeting were listed for 2:00 p.m. on 30 December on the <a href="https://www.federalreserve.gov/newsevents/2026-december.htm">Board’s December calendar</a> and are now past. The next meeting on the <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">FOMC calendar</a> is 26 and 27 January 2027, and the Fed calls every 2027 date tentative until the meeting before it confirms it.</p>
 
-<p>The <a href="https://www.federalreserve.gov/newsevents/2026-december.htm">Board’s December calendar</a> lists a two-day FOMC meeting on 8-9 December, a 2:00 p.m. entry on the 9th, and a 2:30 p.m. press conference the same day. Minutes of that meeting are listed for 2:00 p.m. on 30 December. The <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">FOMC calendar</a> marks the December meeting with the asterisk it uses for a Summary of Economic Projections. That asterisk is a label on the calendar, not a preview of the vote. The October meeting’s minutes, released 18 November, are covered in the <a href="{{ '/articles/2026-11-19-fomc-minutes-october-2026-rate-hike-ai-debt-financial-stability/' | url }}">minutes story</a>.</p>
+<p>The next morning brought November’s CPI, which FiscalHour <a href="https://fiscalhour.com/articles/2026-12-10-november-cpi-falls-0-1-percent-annual-3-7-gasoline-8-6-percent-core-2-9-day-after-fed-hike/">reported on 10 December</a>, and <a href="https://www.freddiemac.com/pmms">Freddie Mac’s survey</a> that day put the 30-year fixed rate at an average of 7.23%. The next CPI on the <a href="https://www.bls.gov/schedule/news_release/cpi.htm">BLS schedule</a> is the December report on 13 January 2027. The November jobs report landed on 4 December, when payrolls fell by 6,000, as FiscalHour <a href="https://fiscalhour.com/articles/2026-12-04-us-payrolls-fall-6000-november-unemployment-4-percent-revisions-fed-hike-odds/">reported</a>, so the next Employment Situation is the December report on Friday 8 January 2027.</p>
+
+<p>On 23 December the <a href="https://www.bea.gov/news/schedule/full">BEA schedule</a> delivered the two 8:30 a.m. reports it had listed for that morning: the <a href="https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd">third estimate of third-quarter GDP</a> and <a href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026">November personal income and outlays</a>, the release that carries the PCE price index. BEA’s <a href="https://www.bea.gov/news/schedule/next-year">2027 schedule</a> lists both the December personal-income report and the advance estimate of fourth-quarter GDP for 28 January 2027. The <a href="https://www.freddiemac.com/pmms/docs/PMMS_Publication_Calendar.pdf">Freddie Mac publication calendar</a> listed 31 December 2026; that date is past, and the next listed survey is 7 January 2027.</p>
+
+<h2>Official source links</h2>
+<ul>
+  {% for source in releaseCalendar.officialSources %}
+  <li><a href="{{ source.url }}">{{ source.agency }} — {{ source.title }}</a></li>
+  {% endfor %}
+</ul>
+<p>This site does not copy a U.S. Census Bureau release calendar. Census schedules are unused here.</p>
 
 <h2>Next on each calendar</h2>
-<p>These are the first dates still ahead for each series. “Released” rows farther down are the latest print already on the agency page, so the gap between the last report and the next one is visible.</p>
+<p>These are the first dates still ahead for each series, computed from the build clock. “Released” rows farther down are dates whose America/New_York release time is already past.</p>
 <div class="table-wrap">
   <table class="schedule">
-    <caption class="visually-hidden">Next official release for each series, checked 20 November 2026</caption>
+    <caption class="visually-hidden">Next official release for each series, agency dates checked {{ releaseCalendar.checked }}</caption>
     <thead>
       <tr>
         <th scope="col">Series</th>
@@ -50,12 +61,21 @@ kicker: "Release calendar"
     </tbody>
   </table>
 </div>
-<p>BLS and BEA print “8:30 AM” on their schedules and do not label a time zone in those tables. The Federal Reserve’s December calendar prints 2:00 p.m. and 2:30 p.m. and does not label a zone either. Freddie Mac is the exception: its PMMS page says 12 p.m. ET. If a page and this table ever disagree, use the agency page. Schedules move, and this one does not update itself.</p>
+<p>BLS and BEA print “8:30 AM” on their schedules and do not label a time zone in those tables; this page treats those times as America/New_York for past/upcoming logic. The Federal Reserve’s December calendar prints 2:00 p.m. and 2:30 p.m. and does not label a zone either. Freddie Mac is the exception: its PMMS page says 12 p.m. ET. If a page and this table ever disagree, use the agency page. The copied dates do not refresh themselves; only the past/upcoming labels recompute at build time.</p>
 
 {{ releaseCalendar.midReads | nextReadsHtml("Background", "background-heading") | safe }}
 
+<h2>Released results</h2>
+<p>These are the prints that have already come out since the December Fed meeting, taken from the agency pages named in each paragraph. They are a record of what those agencies published. They are not a forecast.</p>
+
+<p>On 23 December, <a href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026">BEA said</a> November personal income rose $94.3 billion, or 0.3%, and the PCE price index rose 0.1% on the month and 3.8% from a year earlier. Excluding food and energy, the PCE price index rose 0.2% on the month and 3.4% from a year earlier. FiscalHour covered that release in its <a href="https://fiscalhour.com/articles/2026-12-23-november-core-pce-hits-3-4-percent-three-year-high-as-spending-rises/">23 December PCE story</a>.</p>
+
+<p>The same morning, <a href="https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd">BEA’s third estimate</a> said real GDP increased at an annual rate of 4.3% in the third quarter of 2026, the same rate as the second estimate. Corporate profits from current production increased $200.9 billion. FiscalHour covered that print in its <a href="https://fiscalhour.com/articles/2026-12-24-us-q3-2026-gdp-third-estimate-holds-4-3-percent-corporate-profits-200-9-billion/">GDP story</a>.</p>
+
+<p><a href="https://www.freddiemac.com/pmms/pmms_archives">Freddie Mac’s archive</a> lists the 17 December survey at a 7.15% average for the 30-year fixed-rate mortgage and 6.55% for the 15-year. The <a href="https://www.freddiemac.com/pmms">24 December survey</a> put those averages at 7.21% and 6.59%. A survey average is not the rate a particular borrower will be offered.</p>
+
 <h2>The full copied schedule</h2>
-<p>Every date below was taken from the linked page on 20 November 2026. The table does not add dates for 2027 GDP or PCE, because the BEA schedule page stops at 23 December 2026. The BLS pages do list CPI and jobs releases through late 2027, so those rows are included. FOMC dates for 2027 are the Fed’s own list, and the Fed says each one is tentative until the prior meeting confirms it. October 26-27, 2027, is copied with the words the calendar prints beside it, “Monetary Policy Strategy Meeting.” That entry is not described there as a rate decision.</p>
+<p>CPI, jobs, FOMC and the 2026 BEA dates below were first copied on 20 November 2026, rechecked on 29 December 2026, and rechecked again on 1 January 2027 against the linked agency pages. The 2027 GDP and PCE rows are copied from BEA’s 2027 schedule. The BLS pages list CPI and jobs releases through late 2027, so those rows are included. Freddie Mac’s publication calendar runs through 30 December 2027. FOMC dates for 2027 are the Fed’s own list, and the Fed says each one is tentative until the prior meeting confirms it. October 26-27, 2027, is copied with the words the calendar prints beside it, “Monetary Policy Strategy Meeting.” That entry is not described there as a rate decision.</p>
 
 {% for series in releaseCalendar.seriesOrder %}
 <h3>{{ series }}</h3>
@@ -90,25 +110,25 @@ kicker: "Release calendar"
 </div>
 {% endfor %}
 
-<p>The December FOMC meeting is the one with a clock time in this table, because the Board’s month calendar prints one. The year-page <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">FOMC calendar</a> confirms the dates and the projections asterisk, and it says the page was last updated 18 November 2026. The December month page says it was last updated 24 June 2025, so the clock times are older than the year-page date list. Both are linked on purpose.</p>
+<p>The December FOMC meeting is the one with a clock time in this table, because the Board’s month calendar prints one. The year-page <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">FOMC calendar</a> confirms the dates and the projections asterisk, and it says the page was last updated 9 December 2026. The December month page says it was last updated 24 June 2025, so the clock times are older than the year-page date list. Both are linked on purpose.</p>
 
 <h2>How the mortgage week is counted</h2>
-<p>Freddie Mac’s <a href="https://www.freddiemac.com/pmms">PMMS page</a> says the published average is not a quote from a single day. Applications count from 12:00 a.m. ET on the prior Thursday through 11:59 p.m. ET on Wednesday, and the average is released at noon ET. The 19 November survey, the latest one on the archive when this page was checked, is written up with the weekly path since early October in the <a href="{{ '/articles/2026-10-30-freddie-mac-mortgage-rates/' | url }}">mortgage-rate story</a>. A survey average is not the rate a particular borrower will be offered.</p>
+<p>Freddie Mac’s <a href="https://www.freddiemac.com/pmms">PMMS page</a> says the published average is not a quote from a single day. Applications count from 12:00 a.m. ET on the prior Thursday through 11:59 p.m. ET on Wednesday, and the average is released at noon ET. The 24 December survey put the 30-year average at 7.21%. The earlier path since October is written up in the <a href="{{ '/articles/2026-10-30-freddie-mac-mortgage-rates/' | url }}">mortgage-rate story</a>. A survey average is not the rate a particular borrower will be offered.</p>
 
 <aside class="check-another">
   <h2>Check another release</h2>
   <ul>
     <li><a href="{{ '/articles/2026-11-11-cpi-vs-pce-inflation/' | url }}">CPI against PCE</a>, and which one the Fed targets.</li>
-    <li><a href="{{ '/articles/2026-10-30-gdp-advance-third-quarter/' | url }}">The third-quarter GDP advance estimate</a>, the print the 25 November release revises.</li>
-    <li><a href="{{ '/articles/2026-10-30-personal-income-pce-september/' | url }}">September personal income and the PCE price index</a>.</li>
-    <li><a href="{{ '/articles/2026-10-29-fed-holds-funds-rate/' | url }}">The October decision</a>, which left the funds rate at 3.75% to 4%.</li>
+    <li><a href="https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd">The third-quarter GDP third estimate</a>, which left the 4.3% second-estimate rate unchanged.</li>
+    <li><a href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026">November personal income and the PCE price index</a>.</li>
+    <li><a href="https://fiscalhour.com/articles/2026-12-10-fed-hikes-to-4-4-25-percent-12-0-vote-dot-plot-two-more-hikes-2027-warsh-inflation-too-high/">The December decision</a>, covered the day after the 9 December statement.</li>
     <li><a href="{{ '/topics/fed-rates/' | url }}">Fed and rates</a> and <a href="{{ '/category/economy/' | url }}">Economy</a> for the stories that follow these releases.</li>
   </ul>
 </aside>
 
 <h2>Cite this</h2>
 <aside class="cite-this">
-  <p>FiscalHour, “Economic release calendar,” <a href="https://fiscalhour.com/calendar/">https://fiscalhour.com/calendar/</a>, dates checked 20 November 2026. The dates are copied from the BLS, BEA, Federal Reserve and Freddie Mac pages linked in the table. If you rely on a date, cite that agency page. This table is a copy, and a publisher can change a date after we last checked.</p>
+  <p>FiscalHour, “Economic release calendar,” <a href="https://fiscalhour.com/calendar/">https://fiscalhour.com/calendar/</a>, agency dates checked {{ releaseCalendar.checked }}. The dates are copied from the BLS, BEA, Federal Reserve and Freddie Mac pages linked in the table. If you rely on a date, cite that agency page. This table is a copy, and a publisher can change a date after we last checked.</p>
   <p><a href="{{ '/calendar/releases.csv' | url }}">Download the same rows as a CSV</a> (series, agency, reference period, date, time, status, source). The file is the table on this page, not a separate dataset.</p>
 </aside>
 

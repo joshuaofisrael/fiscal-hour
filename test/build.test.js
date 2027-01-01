@@ -186,9 +186,10 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   assert.doesNotMatch(home, /adsbygoogle\.js\?client=/);
   assert.doesNotMatch(home, /name="google-adsense-account"/);
   assert.match(home, /pagead2\.googlesyndication\.com/);
-  assert.match(home, /static\.cloudflareinsights\.com/);
+  assert.doesNotMatch(home, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
   assert.equal(site.gaMeasurementId, "G-MYEYDB0G8G");
   assert.match(home, /data-ga-measurement-id="G-MYEYDB0G8G"/);
+  assert.match(home, new RegExp(`data-cf-analytics-token="${site.cloudflareAnalyticsToken}"`));
   const consentDefault = home.match(/gtag\('consent', 'default', \{[\s\S]*?\}\);/);
   assert.ok(consentDefault, "missing consent default");
   for (const key of ["ad_storage", "ad_user_data", "ad_personalization", "analytics_storage"]) {
@@ -204,16 +205,11 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   assert.ok(bannerAt > home.indexOf("</footer>"));
   const banner = home.slice(bannerAt, home.indexOf("</div>", home.indexOf("consent-actions", bannerAt)));
   assert.doesNotMatch(banner, /Joshua|Ventures|All rights reserved|©/);
-  const scriptTags = [...home.matchAll(/<script\b[^>]*>/g)].map((match) => match[0]);
-  assert.match(scriptTags.at(-1), /static\.cloudflareinsights\.com\/beacon\.min\.js/);
-  assert.match(
-    scriptTags.at(-1),
-    new RegExp(`data-cf-beacon='\\{"token": "${site.cloudflareAnalyticsToken}"\\}'`),
-  );
   assert.match(home, /form-action 'none'/);
   const footer = home.slice(home.indexOf("<footer"));
   assert.doesNotMatch(footer, /©|All rights reserved|Joshua|Ventures/);
   assert.match(footer, /News only, not investment advice/);
+  assert.match(footer, /id="consent-cookie-settings"/);
 
   for (const page of [home, about, contact, terms, privacy, disclaimer, copyright, advertising, corrections, ethics, markets]) {
     assert.match(page, /rel="canonical" href="https:\/\/fiscalhour\.com\//);
@@ -251,9 +247,12 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   assert.match(privacy, /id="consent-allow"/);
   assert.match(privacy, /https:\/\/policies\.google\.com\/privacy/);
   assert.match(privacy, /analytics storage stays denied/);
-  assert.match(privacy, /Cloudflare Web Analytics beacon as the last script/);
+  assert.match(privacy, /Cloudflare Web Analytics/);
+  assert.match(privacy, /currently detached/);
+  assert.match(privacy, /query strings are stripped/);
+  assert.match(privacy, /Global Privacy Control/);
   assert.match(advertising, /Google AdSense/);
-  assert.match(advertising, /third-party/);
+  assert.match(advertising, /currently detached/);
   assert.match(advertising, /https:\/\/adssettings\.google\.com/);
 
   const legalPages = [

@@ -23,9 +23,11 @@
   {% include "partials/footer.njk" %}
   {% include "partials/consent-banner.njk" %}
   <script src="{{ '/assets/js/header.js' | url }}" defer></script>
-  <script src="{{ '/assets/js/consent.js' | url }}" defer data-ga-measurement-id="{{ site.gaMeasurementId }}"></script>
-  {% if site.cloudflareAnalyticsToken %}
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflareAnalyticsToken }}"}'></script>
-  {% endif %}
+  <script
+    src="{{ '/assets/js/consent.js' | url }}"
+    defer
+    data-ga-measurement-id="{{ site.gaMeasurementId }}"
+    {% if site.cloudflareAnalyticsToken %}data-cf-analytics-token="{{ site.cloudflareAnalyticsToken }}"{% endif %}
+  ></script>
 </body>
 </html>

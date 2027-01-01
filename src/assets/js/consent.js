@@ -15,6 +15,12 @@
     return /^G-[A-Z0-9]+$/.test(id) ? id : "";
   }
 
+  function cloudflareToken() {
+    var node = document.querySelector("script[data-cf-analytics-token]");
+    var token = node ? String(node.getAttribute("data-cf-analytics-token") || "") : "";
+    return /^[0-9a-f]{32}$/i.test(token) ? token : "";
+  }
+
   function ensureGtag() {
     window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag !== "function") {
@@ -60,7 +66,37 @@
     if (node) node.hidden = false;
   }
 
+  function gpcEnabled() {
+    try {
+      if (navigator && navigator.globalPrivacyControl === true) return true;
+    } catch (error) {
+      /* ignore */
+    }
+    return false;
+  }
+
   var loaded = false;
+  var cfLoaded = false;
+
+  function stripPersonalPageLocation() {
+    try {
+      var url = new URL(window.location.href);
+      return url.origin + url.pathname;
+    } catch (error) {
+      return window.location.pathname || "/";
+    }
+  }
+
+  function loadCloudflareAnalytics() {
+    var token = cloudflareToken();
+    if (!token || cfLoaded) return;
+    var script = document.createElement("script");
+    script.defer = true;
+    script.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    script.setAttribute("data-cf-beacon", JSON.stringify({ token: token }));
+    document.body.appendChild(script);
+    cfLoaded = true;
+  }
 
   function loadAnalytics() {
     var id = measurementId();
@@ -73,8 +109,12 @@
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.appendChild(script);
     window.gtag("js", new Date());
-    window.gtag("config", id);
+    window.gtag("config", id, {
+      anonymize_ip: true,
+      page_location: stripPersonalPageLocation(),
+    });
     loaded = true;
+    loadCloudflareAnalytics();
   }
 
   function accept() {
@@ -86,6 +126,8 @@
   function decline() {
     storeChoice(DECLINED);
     hideBanner();
+    ensureGtag();
+    window.gtag("consent", "update", DENIED);
   }
 
   function withdraw() {
@@ -97,6 +139,10 @@
 
   ensureGtag();
   var choice = storedChoice();
+  if (gpcEnabled() && choice !== ACCEPTED) {
+    storeChoice(DECLINED);
+    choice = DECLINED;
+  }
   if (choice === ACCEPTED) {
     hideBanner();
     loadAnalytics();
@@ -122,10 +168,17 @@
         action = "withdraw";
         break;
       }
+      if (node.id === "consent-cookie-settings") {
+        action = "settings";
+        break;
+      }
       node = node.parentNode;
     }
     if (action === "accept") accept();
     else if (action === "decline") decline();
     else if (action === "withdraw") withdraw();
+    else if (action === "settings") {
+      showBanner();
+    }
   });
 })();

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/",
+    "violations": [],
+    "passes": 26,
+    "incomplete": 1
+  },
+  {
+    "path": "/calendar/",
+    "violations": [],
+    "passes": 27,
+    "incomplete": 0
+  },
+  {
+    "path": "/privacy/",
+    "violations": [],
+    "passes": 24,
+    "incomplete": 0
+  }
+]

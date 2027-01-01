@@ -1,0 +1,467 @@
+[
+  {
+    "name": "local-US",
+    "locale": "en-US",
+    "timezoneId": "America/New_York",
+    "gpc": false,
+    "baseURL": "http://127.0.0.1:4173/",
+    "beforeScripts": [
+      "http://127.0.0.1:4173/assets/js/header.js",
+      "http://127.0.0.1:4173/assets/js/consent.js"
+    ],
+    "trackingRequests": [
+      {
+        "stage": "after-accept",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za208zd9283854396xf1&_p=1798771130669&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=1142262370.1798771131&frm=0&ngs=1&pscdl=denied&rcb=9&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938469~119404697~120213116~120385423~124896444~125040403~125040411&dl=http%3A%2F%2F127.0.0.1%3A4173%2Fprivacy%2F&sid=1798771130&sct=1&seg=0&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&ep.anonymize_ip=true&tfd=728"
+      }
+    ],
+    "snapshots": {
+      "first": {
+        "label": "first-load",
+        "cookies": [],
+        "localStorage": {}
+      },
+      "afterReject": {
+        "label": "after-reject",
+        "cookies": [],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterWithdraw": {
+        "label": "after-withdraw",
+        "cookies": [],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterAccept": {
+        "label": "after-accept",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": "127.0.0.1"
+          },
+          {
+            "name": "_ga",
+            "domain": "127.0.0.1"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "accepted"
+        }
+      }
+    },
+    "note": "Real geo-IP for EEA/UK/CH cannot be simulated; locale/timezone only."
+  },
+  {
+    "name": "local-EEA-like",
+    "locale": "de-DE",
+    "timezoneId": "Europe/Berlin",
+    "gpc": false,
+    "baseURL": "http://127.0.0.1:4173/",
+    "beforeScripts": [
+      "http://127.0.0.1:4173/assets/js/header.js",
+      "http://127.0.0.1:4173/assets/js/consent.js"
+    ],
+    "trackingRequests": [
+      {
+        "stage": "after-accept",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za208zd9283854396xf1&_p=1798771135020&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=21622069.1798771135&frm=0&ngs=1&pscdl=denied&rcb=16&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=de-de&_s=1&tag_exp=115616986~115938466~115938468~120213116~120385422~124411064~125040403~125040411&dl=http%3A%2F%2F127.0.0.1%3A4173%2Fprivacy%2F&sid=1798771135&sct=1&seg=0&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&ep.anonymize_ip=true&tfd=746"
+      }
+    ],
+    "snapshots": {
+      "first": {
+        "label": "first-load",
+        "cookies": [],
+        "localStorage": {}
+      },
+      "afterReject": {
+        "label": "after-reject",
+        "cookies": [],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterWithdraw": {
+        "label": "after-withdraw",
+        "cookies": [],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterAccept": {
+        "label": "after-accept",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": "127.0.0.1"
+          },
+          {
+            "name": "_ga",
+            "domain": "127.0.0.1"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "accepted"
+        }
+      }
+    },
+    "note": "Real geo-IP for EEA/UK/CH cannot be simulated; locale/timezone only."
+  },
+  {
+    "name": "local-GPC",
+    "locale": "en-US",
+    "timezoneId": "America/New_York",
+    "gpc": true,
+    "baseURL": "http://127.0.0.1:4173/",
+    "beforeScripts": [
+      "http://127.0.0.1:4173/assets/js/header.js",
+      "http://127.0.0.1:4173/assets/js/consent.js"
+    ],
+    "trackingRequests": [
+      {
+        "stage": "after-accept",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1h1v9283854396za208zd9283854396xf1&_p=1798771138852&gcs=G101&gcd=13p3r3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=101874529.1798771139&frm=0&ngs=1&pscdl=denied&rcb=18&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385422~124896445~125040403~125040411&dl=http%3A%2F%2F127.0.0.1%3A4173%2Fprivacy%2F&sid=1798771138&sct=1&seg=0&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&ep.anonymize_ip=true&tfd=715"
+      }
+    ],
+    "snapshots": {
+      "first": {
+        "label": "first-load",
+        "cookies": [],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterReject": {
+        "label": "after-reject",
+        "cookies": [],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterWithdraw": {
+        "label": "after-withdraw",
+        "cookies": [],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterAccept": {
+        "label": "after-accept",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": "127.0.0.1"
+          },
+          {
+            "name": "_ga",
+            "domain": "127.0.0.1"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "accepted"
+        }
+      }
+    },
+    "note": "Real geo-IP for EEA/UK/CH cannot be simulated; locale/timezone only."
+  },
+  {
+    "name": "live-US",
+    "locale": "en-US",
+    "timezoneId": "America/New_York",
+    "gpc": false,
+    "baseURL": "https://fiscalhour.com/",
+    "beforeScripts": [
+      "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G",
+      "https://fiscalhour.com/assets/js/header.js",
+      "https://fiscalhour.com/assets/js/consent.js",
+      "https://static.cloudflareinsights.com/beacon.min.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "trackingRequests": [
+      {
+        "stage": "first-load",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "first-load",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "first-load",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      },
+      {
+        "stage": "first-load",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za208zd9283854396xf1&_p=1798771140629&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=747831126.1798771141&frm=0&ngs=1&pscdl=denied&rcb=3&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938469~120213116~120385422~124896445~125040403~125040411&sid=1798771140&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2F&dt=FiscalHour%20%E2%80%94%20Sourced%20financial%20news.%20Not%20investment%20advice.&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=331"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za200zd9283854396xf1&_p=1798771140629&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=337206265.1798771142&frm=0&ngs=1&pscdl=denied&rcb=3&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938466~115938469~120213116~120385422~124896445~125040403~125040411&sid=1798771142&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2F&dt=FiscalHour%20%E2%80%94%20Sourced%20financial%20news.%20Not%20investment%20advice.&en=user_engagement&_fv=1&_nsi=1&_ss=1&tfd=1562"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za208zd9283854396xf1&_p=1798771142039&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=460666251.1798771142&frm=0&ngs=1&pscdl=denied&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938465~115938469~120213116~120385422~125040403~125040411&sid=1798771142&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2Fprivacy%2F&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=106"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za200zd9283854396xf1&_p=1798771142039&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=460666251.1798771142&frm=0&ngs=1&pscdl=denied&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938465~115938469~120213116~120385422~125040403~125040411&sid=1798771142&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2Fprivacy%2F&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=user_engagement&_et=1130&tfd=1238"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za208zd9283854396xf1&_p=1798771143222&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=784947895.1798771143&frm=0&ngs=1&pscdl=denied&rcb=16&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938469~119863601~120213116~120385423~125040403~125040411&sid=1798771143&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2Fprivacy%2F&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=90"
+      }
+    ],
+    "snapshots": {
+      "first": {
+        "label": "first-load",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": ".fiscalhour.com"
+          },
+          {
+            "name": "_ga",
+            "domain": ".fiscalhour.com"
+          }
+        ],
+        "localStorage": {}
+      },
+      "afterReject": {
+        "label": "after-reject",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": ".fiscalhour.com"
+          },
+          {
+            "name": "_ga",
+            "domain": ".fiscalhour.com"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterWithdraw": {
+        "label": "after-withdraw",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": ".fiscalhour.com"
+          },
+          {
+            "name": "_ga",
+            "domain": ".fiscalhour.com"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterAccept": {
+        "label": "after-accept",
+        "cookies": [
+          {
+            "name": "_ga",
+            "domain": ".fiscalhour.com"
+          },
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": ".fiscalhour.com"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "accepted"
+        }
+      }
+    },
+    "note": "Real geo-IP for EEA/UK/CH cannot be simulated; locale/timezone only."
+  },
+  {
+    "name": "live-EEA-like",
+    "locale": "de-DE",
+    "timezoneId": "Europe/Berlin",
+    "gpc": false,
+    "baseURL": "https://fiscalhour.com/",
+    "beforeScripts": [
+      "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G",
+      "https://fiscalhour.com/assets/js/header.js",
+      "https://fiscalhour.com/assets/js/consent.js",
+      "https://static.cloudflareinsights.com/beacon.min.js",
+      "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    ],
+    "trackingRequests": [
+      {
+        "stage": "first-load",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "first-load",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "first-load",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      },
+      {
+        "stage": "first-load",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za208zd9283854396xf1&_p=1798771145571&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=674511906.1798771146&frm=0&ngs=1&pscdl=denied&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=de-de&_s=1&tag_exp=115938465~115938468~120213116~120385423~125040403~125040411&sid=1798771145&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2F&dt=FiscalHour%20%E2%80%94%20Sourced%20financial%20news.%20Not%20investment%20advice.&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=277"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za200zd9283854396xf1&_p=1798771145571&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=1789240947.1798771147&frm=0&ngs=1&pscdl=denied&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=de-de&_s=2&tag_exp=115938465~115938468~120213116~120385423~125040403~125040411&sid=1798771146&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2F&dt=FiscalHour%20%E2%80%94%20Sourced%20financial%20news.%20Not%20investment%20advice.&en=user_engagement&_fv=1&_nsi=1&_ss=1&tfd=1536"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      },
+      {
+        "stage": "after-withdraw",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za208zd9283854396xf1&_p=1798771147011&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=533164994.1798771147&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=de-de&_s=1&tag_exp=115938466~115938468~120213116~120385422~125040403~125040411&sid=1798771147&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2Fprivacy%2F&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=149"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za200zd9283854396xf1&_p=1798771147011&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=533164994.1798771147&frm=0&ngs=1&pscdl=denied&rcb=11&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=de-de&_s=2&tag_exp=115938466~115938468~120213116~120385422~125040403~125040411&sid=1798771147&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2Fprivacy%2F&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=user_engagement&_et=1133&tfd=1285"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.googletagmanager.com/gtag/js?id=G-MYEYDB0G8G"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      },
+      {
+        "stage": "after-accept",
+        "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-MYEYDB0G8G&gtm=45je6cg1v9283854396za208zd9283854396xf1&_p=1798771148206&gcs=G100&gcd=13p3u3p3p5l1&npa=1&dma_cps=-&dma=0&are=1&cid=393960839.1798771148&frm=0&ngs=1&pscdl=denied&rcb=2&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B131.0.6778.33%7CChromium%3B131.0.6778.33%7CNot_A%2520Brand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=6.12.120&uaw=0&ul=de-de&_s=1&tag_exp=115616985~115938466~115938469~120213116~120385422~125040403~125040411&sid=1798771148&sct=1&seg=0&dl=https%3A%2F%2Ffiscalhour.com%2Fprivacy%2F&dt=Privacy%20Policy%20%E2%80%94%20FiscalHour&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=110"
+      }
+    ],
+    "snapshots": {
+      "first": {
+        "label": "first-load",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": ".fiscalhour.com"
+          },
+          {
+            "name": "_ga",
+            "domain": ".fiscalhour.com"
+          }
+        ],
+        "localStorage": {}
+      },
+      "afterReject": {
+        "label": "after-reject",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": ".fiscalhour.com"
+          },
+          {
+            "name": "_ga",
+            "domain": ".fiscalhour.com"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterWithdraw": {
+        "label": "after-withdraw",
+        "cookies": [
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": ".fiscalhour.com"
+          },
+          {
+            "name": "_ga",
+            "domain": ".fiscalhour.com"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "declined"
+        }
+      },
+      "afterAccept": {
+        "label": "after-accept",
+        "cookies": [
+          {
+            "name": "_ga",
+            "domain": ".fiscalhour.com"
+          },
+          {
+            "name": "_ga_MYEYDB0G8G",
+            "domain": ".fiscalhour.com"
+          }
+        ],
+        "localStorage": {
+          "fiscalhour-analytics-consent": "accepted"
+        }
+      }
+    },
+    "note": "Real geo-IP for EEA/UK/CH cannot be simulated; locale/timezone only."
+  }
+]
