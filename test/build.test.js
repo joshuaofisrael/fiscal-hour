@@ -139,6 +139,8 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   const advertising = read("_site", "advertising/index.html");
   const corrections = read("_site", "corrections/index.html");
   const ethics = read("_site", "sources-ethics/index.html");
+  const editorial = read("_site", "editorial-policy/index.html");
+  const quote = read("_site", "quote/index.html");
   const markets = read("_site", "category/markets/index.html");
 
   assert.equal(read("_site", "CNAME").trim(), "fiscalhour.com");
@@ -215,7 +217,7 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   assert.doesNotMatch(footer, /©|All rights reserved|Joshua|Ventures/);
   assert.match(footer, /News only, not investment advice/);
 
-  for (const page of [home, about, contact, terms, privacy, disclaimer, copyright, advertising, corrections, ethics, markets]) {
+  for (const page of [home, about, contact, terms, privacy, disclaimer, copyright, advertising, corrections, ethics, editorial, quote, markets]) {
     assert.match(page, /rel="canonical" href="https:\/\/fiscalhour\.com\//);
     assert.match(page, /application\/ld\+json/);
     for (const content of [...page.matchAll(/<meta\s+(?:name="description"|property="og:description"|name="twitter:description")\s+content="([^"]*)"/g)].map(
@@ -255,6 +257,37 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   assert.match(advertising, /Google AdSense/);
   assert.match(advertising, /third-party/);
   assert.match(advertising, /https:\/\/adssettings\.google\.com/);
+  assert.match(advertising, /Request a quote/);
+  assert.match(advertising, /quoted on request|priced on request/i);
+  assert.match(advertising, /No payment is taken on this site/);
+  assert.match(privacy, /quote request form/);
+  assert.match(privacy, /do not use Stripe/i);
+  assert.match(terms, /Quotes and payment/);
+  assert.match(terms, /quote request/);
+  assert.match(terms, /invoice off this site/);
+  assert.match(quote, new RegExp(`action="${site.contactFormEndpoint}"`));
+  assert.match(quote, /name="_subject" value="FiscalHour quote request"/);
+  assert.match(quote, /name="_template" value="table"/);
+  assert.match(quote, /name="_honey"/);
+  assert.doesNotMatch(quote, /name="_captcha" value="false"/);
+  assert.match(quote, /name="what_they_want"/);
+  assert.match(quote, /name="details"/);
+  assert.match(quote, /This is a quote request, not a purchase\. No payment is taken on this site\./);
+  assert.match(quote, /form-action https:\/\/formsubmit\.co/);
+  assert.match(editorial, /Editorial policy/);
+  assert.match(editorial, /quote request form/);
+  const quoteThanks = read("_site", "quote/thanks/index.html");
+  assert.match(quoteThanks, /reply by email with a price quote/i);
+  assert.match(quoteThanks, /No payment is taken on this site/);
+  assert.doesNotMatch(quoteThanks, /Joshua|Ventures|gmail\.com/i);
+  for (const gone of ["checkout", "billing", "webhook", "success", "cancel"]) {
+    const html = read("_site", `${gone}/index.html`);
+    assert.match(html, /410 Gone/);
+    assert.match(html, /quote request form|\/quote\//);
+    assert.match(html, /noindex, follow/);
+    assert.doesNotMatch(sitemap, new RegExp(`/${gone}/`));
+  }
+  assert.doesNotMatch(home + about + contact + terms + privacy + advertising + quote, /buy\.stripe\.com|js\.stripe\.com|checkout\.stripe\.com/i);
 
   const legalPages = [
     ["terms/index.html", terms],
@@ -357,6 +390,8 @@ test("production build passes and keeps the legal name off the chrome", { timeou
     `${site.url}/`,
     `${site.url}/about/`,
     `${site.url}/contact/`,
+    `${site.url}/quote/`,
+    `${site.url}/editorial-policy/`,
     `${site.url}/terms/`,
     `${site.url}/privacy/`,
     `${site.url}/disclaimer/`,
@@ -369,6 +404,10 @@ test("production build passes and keeps the legal name off the chrome", { timeou
   ]) {
     assert.ok(sitemap.includes(url), url);
   }
+  assert.match(llms, /Request a quote/);
+  assert.match(llms, /Editorial policy/);
+  assert.match(footer, /Request a quote/);
+  assert.match(footer, /Editorial policy/);
 
   const counts = siteListingCounts();
   for (const category of site.categories) {

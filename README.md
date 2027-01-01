@@ -127,7 +127,7 @@ Fixtures under `test/legal-gate/` are not an Eleventy input. They are never buil
 
 > © 2026 Joshua Israel Ventures LLC. All rights reserved. FiscalHour is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company.
 
-Do not add that line, or either name, to the header, the home page, About, a banner (including the analytics consent banner), or the footer. Do not add a copyright line to the footer. The contact form endpoint is `contactFormEndpoint` in `src/_data/site.js` (FormSubmit hashed alias). Do not commit the inbox address.
+Do not add that line, or either name, to the header, the home page, About, a banner (including the analytics consent banner), or the footer. Do not add a copyright line to the footer. The contact form endpoint is `contactFormEndpoint` in `src/_data/site.js` (FormSubmit hashed alias). The same endpoint powers the `/quote/` quote request form for advertising and sponsorship. Do not commit the inbox address. The site does not take payments online and does not use Stripe Checkout, Payment Links, or billing webhooks; accepted quotes are invoiced off-site.
 
 ## Discovery files
 

@@ -1,0 +1,15 @@
+---
+seoTitle: "Payment Webhooks Unavailable — FiscalHour"
+seoDescription: "Payment webhook endpoints are not available on FiscalHour. The site does not take payments online."
+layout: layouts/page.njk
+title: Payment webhooks unavailable
+kicker: Payments
+summary: Payment webhooks are gone. No payment is taken on this site.
+permalink: /webhook/
+robots: "noindex, follow"
+sitemapIgnore: true
+eleventyExcludeFromCollections: true
+httpStatusNote: "410 Gone"
+---
+<p role="status"><strong>410 Gone / 503 Unavailable.</strong> Payment webhook and Stripe Billing endpoints are not operated on this static site. No payment is taken on {{ site.name }}.</p>
+<p>Commercial inquiries go through the <a href="{{ '/quote/' | url }}">quote request form</a>.</p>
